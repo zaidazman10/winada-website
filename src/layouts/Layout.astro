@@ -47,7 +47,8 @@ const {
         const isMobile = window.innerWidth < 768;
         const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
+        const pixelRatio = isMobile ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
+        renderer.setPixelRatio(pixelRatio);
 
         const scene = new THREE.Scene();
         // Orthographic camera for full screen 2D shader rendering
@@ -73,13 +74,13 @@ const {
               return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
           }
 
-          // Optimized fBM for mobile (3 loops instead of 5)
+          // High-quality fBM for complex mist detail (5 octaves)
           float fbm(in vec2 st) {
               float value = 0.0;
               float amplitude = 0.5;
               vec2 shift = vec2(100.0);
               mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
-              for (int i = 0; i < 3; ++i) {
+              for (int i = 0; i < 5; ++i) {
                   value += amplitude * noise(st);
                   st = rot * st * 2.0 + shift;
                   amplitude *= 0.5;
@@ -115,7 +116,7 @@ const {
         const material = new THREE.ShaderMaterial({
           uniforms: {
             uTime: { value: 0 },
-            uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            uResolution: { value: new THREE.Vector2(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio) }
           },
           vertexShader: `
             void main() {
@@ -259,9 +260,10 @@ const {
 
         window.addEventListener('resize', () => {
           const mobile = window.innerWidth < 768;
-          renderer.setPixelRatio(mobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
+          const pr = mobile ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
+          renderer.setPixelRatio(pr);
           renderer.setSize(window.innerWidth, window.innerHeight);
-          material.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+          material.uniforms.uResolution.value.set(window.innerWidth * pr, window.innerHeight * pr);
           
           particleCamera.aspect = window.innerWidth / window.innerHeight;
           particleCamera.updateProjectionMatrix();
