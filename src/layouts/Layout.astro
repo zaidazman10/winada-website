@@ -148,83 +148,57 @@ const {
         ctx.fillRect(0, 0, 32, 32);
         const circleTexture = new THREE.CanvasTexture(canvasTexture);
 
-        // --- Minimalist Audio Soundwave (Particle Sea) ---
-        const segmentsX = isMobile ? 120 : 250;
-        const segmentsY = isMobile ? 40 : 80;
-        // Massive plane spanning far into the distance
-        const particleGeometry = new THREE.PlaneGeometry(800, 400, segmentsX, segmentsY);
-        particleGeometry.rotateX(-Math.PI / 2); // Lay it flat
+        // --- Multi-Zone Network (Plexus Constellation) ---
+        // Represents audio zones connecting and syncing seamlessly
+        const particleCount = isMobile ? 60 : 130;
+        const maxDistance = 110; // Max distance to draw a connecting line
         
-        // Add random sizes for particles (More uniform for a cleaner look)
-        const vertexCount = particleGeometry.attributes.position.count;
-        const sizeArray = new Float32Array(vertexCount);
-        for(let i = 0; i < vertexCount; i++) {
-            sizeArray[i] = Math.random() * 0.5 + 1.2; // Tiny, clean dust particles
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleVelocities = [];
+        
+        for (let i = 0; i < particleCount; i++) {
+            // Spread nodes out in a massive 3D space
+            particlePositions[i * 3] = (Math.random() - 0.5) * 600;
+            particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 600;
+            particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 600;
+            
+            // Give each node a slow, random drift speed
+            particleVelocities.push({
+                x: (Math.random() - 0.5) * 0.4,
+                y: (Math.random() - 0.5) * 0.4,
+                z: (Math.random() - 0.5) * 0.4
+            });
         }
-        particleGeometry.setAttribute('aSize', new THREE.BufferAttribute(sizeArray, 1));
-
-        const coreVertexShader = `
-          uniform float uTime;
-          attribute float aSize;
-          varying vec3 vPosition;
-
-          void main() {
-            vec3 pos = position;
-            
-            // Create a flowing soundwave/ocean ripple using combined sine waves
-            float wave1 = sin(pos.x * 0.02 + uTime * 1.5) * 8.0;
-            float wave2 = cos(pos.z * 0.03 + uTime * 1.0) * 6.0;
-            float wave3 = sin((pos.x + pos.z) * 0.01 + uTime * 0.5) * 12.0;
-            
-            pos.y += wave1 + wave2 + wave3;
-            vPosition = pos;
-
-            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-            
-            gl_PointSize = aSize * (350.0 / -mvPosition.z);
-            gl_Position = projectionMatrix * mvPosition;
-          }
-        `;
-
-        const coreFragmentShader = `
-          uniform sampler2D pointTexture;
-          varying vec3 vPosition;
-
-          void main() {
-            // Elegant Aurora Colors for the Soundwave
-            vec3 teal = vec3(0.0, 1.0, 0.8);
-            vec3 pink = vec3(1.0, 0.4, 0.8);
-            
-            // Blend based on the wave height
-            float waveHeight = smoothstep(-15.0, 15.0, vPosition.y);
-            vec3 color = mix(teal, pink, waveHeight);
-
-            // Add a soft white glow so it looks beautiful and magical
-            color += vec3(0.2);
-
-            // Fade out seamlessly
-            float distanceFade = smoothstep(150.0, -100.0, vPosition.z);
-            
-            gl_FragColor = vec4(color, distanceFade * 0.9) * texture2D(pointTexture, gl_PointCoord);
-          }
-        `;
-
-        const particleMaterial = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            pointTexture: { value: circleTexture }
-          },
-          vertexShader: coreVertexShader,
-          fragmentShader: coreFragmentShader,
-          transparent: true,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
+        
+        const particlesGeometry = new THREE.BufferGeometry();
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        
+        // Glowing cyan nodes
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0x00f2fe,
+            size: 4,
+            transparent: true,
+            opacity: 0.9,
+            map: circleTexture,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
         });
         
-        const particlesMesh = new THREE.Points(particleGeometry, particleMaterial);
-        // Move the soundwave sea to the bottom of the screen
-        particlesMesh.position.y = -60;
-        particleScene.add(particlesMesh);
+        const pointCloud = new THREE.Points(particlesGeometry, particlesMaterial);
+        particleScene.add(pointCloud);
+        
+        // Ethereal connection lines
+        const linesMaterial = new THREE.LineBasicMaterial({
+            color: 0x00f2fe,
+            transparent: true,
+            opacity: 0.12,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        
+        const linesGeometry = new THREE.BufferGeometry();
+        const lineMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
+        particleScene.add(lineMesh);
 
         // Mouse Parallax Interaction
         let mouseX = 0;
@@ -240,8 +214,44 @@ const {
           requestAnimationFrame(animate);
           const time = clock.getElapsedTime();
           material.uniforms.uTime.value = time;
-          particleMaterial.uniforms.uTime.value = time;
           
+          // --- Plexus Physics & Network Update ---
+          const positions = pointCloud.geometry.attributes.position.array;
+          
+          // 1. Move the nodes
+          for ( let i = 0; i < particleCount; i++ ) {
+              positions[ i * 3 ] += particleVelocities[i].x;
+              positions[ i * 3 + 1 ] += particleVelocities[i].y;
+              positions[ i * 3 + 2 ] += particleVelocities[i].z;
+              
+              // Softly bounce off invisible walls so they stay on screen
+              if (positions[i*3] > 300 || positions[i*3] < -300) particleVelocities[i].x *= -1;
+              if (positions[i*3+1] > 300 || positions[i*3+1] < -300) particleVelocities[i].y *= -1;
+              if (positions[i*3+2] > 300 || positions[i*3+2] < -300) particleVelocities[i].z *= -1;
+          }
+          pointCloud.geometry.attributes.position.needsUpdate = true;
+          
+          // 2. Draw lines between close nodes (The Network Effect)
+          const linePositions = [];
+          for ( let i = 0; i < particleCount; i++ ) {
+              for ( let j = i + 1; j < particleCount; j++ ) {
+                  const dx = positions[ i * 3 ] - positions[ j * 3 ];
+                  const dy = positions[ i * 3 + 1 ] - positions[ j * 3 + 1 ];
+                  const dz = positions[ i * 3 + 2 ] - positions[ j * 3 + 2 ];
+                  const distSq = dx * dx + dy * dy + dz * dz;
+                  
+                  // If nodes are close enough, draw a glowing line between them
+                  if ( distSq < maxDistance * maxDistance ) {
+                      linePositions.push(
+                          positions[ i * 3 ], positions[ i * 3 + 1 ], positions[ i * 3 + 2 ],
+                          positions[ j * 3 ], positions[ j * 3 + 1 ], positions[ j * 3 + 2 ]
+                      );
+                  }
+              }
+          }
+          linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+          // ---------------------------------------
+
           renderer.autoClear = true;
           renderer.render(scene, camera);
 
