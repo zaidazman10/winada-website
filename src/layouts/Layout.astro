@@ -149,45 +149,51 @@ const {
         const circleTexture = new THREE.CanvasTexture(canvasTexture);
 
         // --- Sleek 3D Equalizer Ring (Audio Reactive UI) ---
-        const barCount = isMobile ? 80 : 160;
-        const radius = isMobile ? 120 : 180;
+        const outerBarCount = isMobile ? 120 : 200;
+        const innerBarCount = isMobile ? 70 : 120;
         
-        // Base geometry for a single EQ bar. Translated so it scales upwards from its base.
-        const barGeometry = new THREE.BoxGeometry(2.5, 1, 2.5);
-        barGeometry.translate(0, 0.5, 0);
+        // Base geometry: Extremely thin cylinders for a precision-milled hardware look
+        const barGeometry = new THREE.CylinderGeometry(0.6, 0.6, 1, 8);
+        barGeometry.translate(0, 0.5, 0); // Scale upwards from base
         
-        // Glowing material
+        // Soft glowing glass material
         const barMaterial = new THREE.MeshBasicMaterial({
             color: 0xffffff,
             transparent: true,
-            opacity: 0.9,
+            opacity: 0.5, // Much softer opacity so rings blend beautifully
             blending: THREE.AdditiveBlending,
             depthWrite: false
         });
         
-        const eqRing = new THREE.InstancedMesh(barGeometry, barMaterial, barCount);
+        const outerRing = new THREE.InstancedMesh(barGeometry, barMaterial, outerBarCount);
+        const innerRing = new THREE.InstancedMesh(barGeometry, barMaterial, innerBarCount);
         const dummy = new THREE.Object3D();
         const color = new THREE.Color();
         
-        for (let i = 0; i < barCount; i++) {
-            const angle = (i / barCount) * Math.PI * 2;
-            
-            // Vibrant UI/UX Gradient: Cyan to Hot Pink
+        // Setup Outer Ring
+        for (let i = 0; i < outerBarCount; i++) {
+            const angle = (i / outerBarCount) * Math.PI * 2;
             const mixRatio = Math.sin(angle) * 0.5 + 0.5;
             color.lerpColors(new THREE.Color(0x00f2fe), new THREE.Color(0xff0844), mixRatio);
-            eqRing.setColorAt(i, color);
-            
-            // Initial positioning (will be updated in animate loop)
-            dummy.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-            dummy.rotation.y = -angle;
-            dummy.updateMatrix();
-            eqRing.setMatrixAt(i, dummy.matrix);
+            outerRing.setColorAt(i, color);
         }
         
-        // Tilt the ring for a dynamic 3D perspective and move it down slightly
-        eqRing.rotation.x = 0.3;
-        eqRing.position.y = -40;
-        particleScene.add(eqRing);
+        // Setup Inner Ring (slightly different color phase)
+        for (let i = 0; i < innerBarCount; i++) {
+            const angle = (i / innerBarCount) * Math.PI * 2;
+            const mixRatio = Math.cos(angle) * 0.5 + 0.5;
+            color.lerpColors(new THREE.Color(0x00f2fe), new THREE.Color(0xff0844), mixRatio);
+            innerRing.setColorAt(i, color);
+        }
+        
+        // Tilt the rings for a dynamic 3D perspective
+        outerRing.rotation.x = 0.3;
+        outerRing.position.y = -30;
+        innerRing.rotation.x = 0.3;
+        innerRing.position.y = -30;
+        
+        particleScene.add(outerRing);
+        particleScene.add(innerRing);
 
         // Mouse Parallax Interaction
         let mouseX = 0;
@@ -204,32 +210,47 @@ const {
           const time = clock.getElapsedTime();
           material.uniforms.uTime.value = time;
           
-          // --- EQ Ring Audio Simulation Update ---
-          for (let i = 0; i < barCount; i++) {
-              const angle = (i / barCount) * Math.PI * 2;
+          // --- EQ Dual-Ring Simulation Update ---
+          const outerRadius = isMobile ? 120 : 180;
+          const innerRadius = isMobile ? 90 : 140;
+          const beat = Math.sin(time * 3.0) * 0.5 + 0.5; // Global smooth pulsing beat
+          
+          // Update Outer Ring
+          for (let i = 0; i < outerBarCount; i++) {
+              const angle = (i / outerBarCount) * Math.PI * 2;
               
-              // Fake Audio Frequency Math using interacting sine waves
-              const beat = Math.sin(time * 4.0) * 0.5 + 0.5; // Global pulsing beat
-              const highFreq = Math.sin(angle * 15.0 + time * 10.0) * 0.5 + 0.5; // Fast ripples
-              const midFreq = Math.cos(angle * 6.0 - time * 5.0) * 0.5 + 0.5; // Medium waves
+              // Smooth, liquid-like frequency math
+              const wave1 = Math.sin(angle * 10.0 + time * 6.0) * 0.5 + 0.5;
+              const wave2 = Math.cos(angle * 5.0 - time * 3.0) * 0.5 + 0.5;
+              const height = 4.0 + (wave1 * 25.0) + (wave2 * 15.0) + (beat * 10.0);
               
-              // Calculate dynamic bar height
-              const baseHeight = 5.0;
-              const dynamicHeight = (highFreq * 20.0) + (midFreq * 40.0) + (beat * midFreq * 25.0);
-              const height = baseHeight + dynamicHeight;
-              
-              // Update Matrix
-              dummy.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+              dummy.position.set(Math.cos(angle) * outerRadius, 0, Math.sin(angle) * outerRadius);
               dummy.rotation.y = -angle;
               dummy.scale.set(1, height, 1);
               dummy.updateMatrix();
-              
-              eqRing.setMatrixAt(i, dummy.matrix);
+              outerRing.setMatrixAt(i, dummy.matrix);
           }
-          eqRing.instanceMatrix.needsUpdate = true;
+          outerRing.instanceMatrix.needsUpdate = true;
           
-          // Slowly rotate the entire ring for a 3D effect
-          eqRing.rotation.y -= 0.003;
+          // Update Inner Ring (creates depth with offset phase)
+          for (let i = 0; i < innerBarCount; i++) {
+              const angle = (i / innerBarCount) * Math.PI * 2;
+              
+              const wave1 = Math.cos(angle * 8.0 - time * 5.0) * 0.5 + 0.5;
+              const wave2 = Math.sin(angle * 4.0 + time * 4.0) * 0.5 + 0.5;
+              const height = 2.0 + (wave1 * 15.0) + (wave2 * 10.0) + (beat * 5.0);
+              
+              dummy.position.set(Math.cos(angle) * innerRadius, 0, Math.sin(angle) * innerRadius);
+              dummy.rotation.y = -angle;
+              dummy.scale.set(1, height, 1);
+              dummy.updateMatrix();
+              innerRing.setMatrixAt(i, dummy.matrix);
+          }
+          innerRing.instanceMatrix.needsUpdate = true;
+          
+          // Elegant counter-rotation
+          outerRing.rotation.y -= 0.002;
+          innerRing.rotation.y += 0.0015;
           // ---------------------------------------
 
           renderer.autoClear = true;
