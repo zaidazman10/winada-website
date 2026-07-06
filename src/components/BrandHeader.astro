@@ -5,25 +5,53 @@
   <div class="container header-inner">
     <a href="/winada-website/" class="brand">
       <div class="brand-logo">
-        <svg id="wave-v9" class="logo-wave-v9" width="32" height="32" viewBox="0 0 40 40">
+        <svg id="wave-v10" class="logo-wave-v10" width="32" height="32" viewBox="0 0 40 40">
           <defs>
-            <mask id="circle-cut-v9">
+            <linearGradient id="wave-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4facfe" />
+              <stop offset="100%" stop-color="#00f2fe" />
+            </linearGradient>
+            
+            <mask id="circle-cut-v10">
               <rect width="40" height="40" fill="white" />
+              <!-- Thick cut for all stereo waves -->
               <path 
                 d="M -2 20 C 2 20 4 14 6 14 C 6 28 12 28 16 20 C 18 16 20 16 22 20 C 26 28 32 28 32 14 C 34 14 38 20 42 20" 
                 fill="none" 
                 stroke="black" 
-                stroke-width="7" 
+                stroke-width="16" 
                 stroke-linecap="round" 
                 stroke-linejoin="round" 
               />
             </mask>
           </defs>
 
-          <!-- Thin white circle, masked to break around the w -->
-          <circle cx="20" cy="20" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" mask="url(#circle-cut-v9)" />
+          <!-- Thin white circle -->
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" mask="url(#circle-cut-v10)" />
           
-          <!-- Highly readable lowercase 'w' wave with tails -->
+          <!-- Layer 3: Deep bass wave (Holographic Cyan) -->
+          <path 
+            d="M 0 20 C 2 20 4 11 6 11 C 6 32 12 32 16 20 C 18 18 20 18 22 20 C 26 32 32 32 32 11 C 34 11 36 20 38 20" 
+            fill="none" 
+            stroke="url(#wave-glow)" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+            opacity="0.6"
+          />
+          
+          <!-- Layer 2: Shallow treble wave (Holographic Cyan) -->
+          <path 
+            d="M 0 20 C 2 20 4 17 6 17 C 6 24 12 24 16 20 C 18 14 20 14 22 20 C 26 24 32 24 32 17 C 34 17 36 20 38 20" 
+            fill="none" 
+            stroke="url(#wave-glow)" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+            opacity="0.8"
+          />
+
+          <!-- Layer 1: Core readable 'w' wave (White) -->
           <path 
             d="M 0 20 C 2 20 4 14 6 14 C 6 28 12 28 16 20 C 18 16 20 16 22 20 C 26 28 32 28 32 14 C 34 14 36 20 38 20" 
             fill="none" 
@@ -76,7 +104,7 @@
     gap: 0px;
   }
   
-  .logo-wave-v9 {
+  .logo-wave-v10 {
     margin-right: 0px;
   }
 
