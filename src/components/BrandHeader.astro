@@ -5,7 +5,24 @@
   <div class="container header-inner">
     <a href="/winada-website/" class="brand">
       <div class="brand-logo">
-        <svg id="wave-v7" class="logo-wave-v7" width="28" height="28" viewBox="0 0 40 40">
+        <svg id="wave-v7" class="logo-wave-v7" width="32" height="32" viewBox="0 0 40 40">
+          <defs>
+            <!-- Mask to cut a gap in the circle where the W crosses -->
+            <mask id="circle-cut-v7">
+              <rect width="40" height="40" fill="white" />
+              <path 
+                d="M 2,14 C 1,20 0,26 2,28 C 6,32 14,24 18,15 C 21,10 24,14 21,19 C 19,24 21,30 25,30 C 30,30 34,20 37,12 C 38,9 36,11 35,14 C 31,22 27,26 24,26 C 20,26 19,22 17,19 C 13,24 9,26 5,24 C 2,22 1,18 2,14 Z" 
+                fill="black" 
+                stroke="black" 
+                stroke-width="3.5" 
+                stroke-linejoin="round" 
+              />
+            </mask>
+          </defs>
+
+          <!-- Thin white circle, masked to break around the W -->
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" mask="url(#circle-cut-v7)" />
+          
           <!-- The filled calligraphy wave W matching iNada color -->
           <path 
             d="M 2,14 C 1,20 0,26 2,28 C 6,32 14,24 18,15 C 21,10 24,14 21,19 C 19,24 21,30 25,30 C 30,30 34,20 37,12 C 38,9 36,11 35,14 C 31,22 27,26 24,26 C 20,26 19,22 17,19 C 13,24 9,26 5,24 C 2,22 1,18 2,14 Z" 
