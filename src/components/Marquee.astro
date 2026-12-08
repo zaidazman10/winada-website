@@ -4,8 +4,7 @@ const items = [
   'AUTO-DUCKING',
   'MULTI-ZONE SYNC',
   'BROWSER CONTROL',
-  'ZERO CLOUD LOCK-IN',
-  'LOCAL EDGE HARDWARE',
+  'NO APP NEEDED',
 ];
 ---
 
@@ -16,7 +15,7 @@ const items = [
         {items.map((text) => (
           <>
             <span class="marquee-item">{text}</span>
-            <span class="marquee-star">★</span>
+            <span class="marquee-star">✦</span>
           </>
         ))}
       </div>
@@ -37,7 +36,7 @@ const items = [
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: scrollMarquee 22s linear infinite;
+    animation: scrollMarquee 24s linear infinite;
   }
 
   .marquee-group {
@@ -49,15 +48,15 @@ const items = [
 
   .marquee-item {
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 2rem;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
   .marquee-star {
     color: var(--mint);
-    font-size: 1.1rem;
+    font-size: 1.4rem;
   }
 
   @keyframes scrollMarquee {

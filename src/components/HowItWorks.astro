@@ -1,45 +1,37 @@
 ---
 const steps = [
   {
-    num: '01',
-    bg: 'var(--white)',
-    badgeBg: 'var(--yellow)',
-    title: 'Drop in the Edge Box',
-    desc: 'Connect our silent palm-sized WiNada Edge Hub to your existing router and zone amplifiers. Takes minutes, zero re-wiring.',
+    num: '1',
+    title: 'Map your space',
+    desc: 'Name your floors and rooms, group them into zones, and pick your daily mood schedule.',
   },
   {
-    num: '02',
-    bg: 'var(--yellow)',
-    badgeBg: 'var(--coral)',
-    title: 'Name Floors & Moods',
-    desc: 'Open WiNada in any browser on your iPad or phone. Map Lobby, Café, and Studio zones, connect Spotify or local playlists, and set your daily schedule.',
+    num: '2',
+    title: 'Connect speakers',
+    desc: 'Plug our silent edge hub into the amplifiers and speakers you already have. WiNada syncs them in sub-millisecond time.',
   },
   {
-    num: '03',
-    bg: 'var(--white)',
-    badgeBg: 'var(--lilac)',
-    title: 'Tap, Sync, & Forget It',
-    desc: 'Your space runs on autopilot all week. Hit one button to group floors for events or trigger crystal-clear auto-ducking announcements.',
+    num: '3',
+    title: 'Share the link',
+    desc: 'Open WiNada on any wall iPad, phone, or front-desk laptop. Zero apps to install or maintain.',
   },
 ];
 ---
 
 <section class="band mint-band" id="how-it-works">
-  <div class="mint-geo-half" aria-hidden="true"></div>
-
   <div class="container">
     <div class="section-head">
-      <span class="badge">04 / HOW IT WORKS</span>
-      <h2 class="section-title">Up and grooving in three steps.</h2>
+      <span class="badge">HOW IT WORKS</span>
+      <h2 class="section-title">Live in an afternoon.</h2>
       <p class="section-sub">
-        No audio engineer required. Plug it in, pick your moods, and let every room take care of itself.
+        No audio engineer required. Drop it in, set your rooms, and let your whole venue run on autopilot.
       </p>
     </div>
 
     <div class="steps-grid">
       {steps.map((s) => (
-        <article class="neo-card neo-card-tilt step-card" style={`background:${s.bg};`}>
-          <div class="step-num" style={`background:${s.badgeBg};`}>{s.num}</div>
+        <article class="neo-card neo-card-tilt step-card">
+          <b class="step-badge">{s.num}</b>
           <h3>{s.title}</h3>
           <p>{s.desc}</p>
         </article>
@@ -53,58 +45,41 @@ const steps = [
     background: var(--mint);
   }
 
-  .mint-geo-half {
-    position: absolute;
-    width: 190px;
-    height: 95px;
-    border-radius: 0 0 190px 190px;
-    background: var(--coral);
-    border: var(--border);
-    border-top: none;
-    top: 0;
-    right: 8%;
-    z-index: 0;
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-  }
-
   .steps-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
 
   .step-card {
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    padding: 28px;
+    background: var(--white);
   }
 
-  .step-num {
-    width: 68px;
-    height: 68px;
-    border-radius: 18px;
-    border: var(--border);
-    box-shadow: 4px 4px 0 var(--ink);
+  .step-badge {
     display: grid;
     place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: var(--border);
+    background: var(--coral);
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: 1.55rem;
     font-weight: 800;
+    margin-bottom: 18px;
+    box-shadow: 3px 3px 0 var(--ink);
   }
 
   .step-card h3 {
     font-size: 1.7rem;
+    margin-bottom: 10px;
   }
 
   .step-card p {
     font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.58;
+    font-weight: 500;
+    line-height: 1.55;
   }
 
   @media (max-width: 900px) {

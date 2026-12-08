@@ -3,97 +3,69 @@
 
 <section class="band black-band" id="mood-picker">
   <div class="container">
-    <div class="section-head head-light">
-      <span class="badge badge-yellow">02 / LIVE AUDIO SYNTHESIZER</span>
-      <h2 class="section-title title-light">Click a mood. Hear it live.</h2>
+    <div class="section-head">
+      <span class="badge badge-yellow">TRY IT LIVE</span>
+      <h2 class="section-title title-light">Pick a mood. Hear the room change.</h2>
       <p class="section-sub sub-light">
-        Real Web Audio API synthesis — zero MP3s. Pick a scene below to hear each loop play live,
-        dial the volume, or fire an auto-ducking announcement chime over the music.
+        Synthesized live with Web Audio — zero external files. Click any mood to hear the loop, dial the volume, or fire an auto-ducking chime right over the beat.
       </p>
     </div>
 
-    <div class="synth-grid">
-      <!-- Left: 4 Mood Scene Triggers -->
-      <div class="scene-stack" role="radiogroup" aria-label="Mood Scene Picker">
-        <button type="button" class="scene-pick is-selected" data-scene="morning">
-          <span class="pick-dot dot-yellow"></span>
-          <div class="pick-copy">
-            <strong>Morning Focus</strong>
-            <span class="mono-label">SOFT SINE PAD · CMAJ9 SWELL</span>
-          </div>
-          <span class="pick-arrow">▶</span>
+    <div class="picker-grid">
+      <!-- Left: 4 Bold Cream-Bordered Mood Options -->
+      <div class="opts-col" id="scene-opts" role="radiogroup" aria-label="Mood Scene Picker">
+        <button type="button" class="scene-opt" data-scene="morning" aria-pressed="true">
+          <span>Morning Focus</span>
+          <span class="opt-play">▶</span>
         </button>
-
-        <button type="button" class="scene-pick" data-scene="jazz">
-          <span class="pick-dot dot-coral"></span>
-          <div class="pick-copy">
-            <strong>Warm Jazz</strong>
-            <span class="mono-label">7TH CHORDS + WALKING BASS · 96 BPM</span>
-          </div>
-          <span class="pick-arrow">▶</span>
+        <button type="button" class="scene-opt" data-scene="jazz" aria-pressed="false">
+          <span>Warm Jazz</span>
+          <span class="opt-play">▶</span>
         </button>
-
-        <button type="button" class="scene-pick" data-scene="deep">
-          <span class="pick-dot dot-blue"></span>
-          <div class="pick-copy">
-            <strong>Deep Work</strong>
-            <span class="mono-label">FILTERED NOISE DRONE · AMBIENT</span>
-          </div>
-          <span class="pick-arrow">▶</span>
+        <button type="button" class="scene-opt" data-scene="deep" aria-pressed="false">
+          <span>Deep Work</span>
+          <span class="opt-play">▶</span>
         </button>
-
-        <button type="button" class="scene-pick" data-scene="friday">
-          <span class="pick-dot dot-mint"></span>
-          <div class="pick-copy">
-            <strong>Friday Buzz</strong>
-            <span class="mono-label">KICK / HAT / BASS BEAT · 122 BPM</span>
-          </div>
-          <span class="pick-arrow">▶</span>
+        <button type="button" class="scene-opt" data-scene="friday" aria-pressed="false">
+          <span>Friday Buzz</span>
+          <span class="opt-play">▶</span>
         </button>
       </div>
 
-      <!-- Right: Dynamic Color-Shifting Preview Console -->
-      <div class="preview-panel" id="synth-preview" data-active-scene="morning">
-        <div class="preview-top">
-          <div class="now-playing-box">
-            <span class="mono-label np-tag" id="np-status">NOW PLAYING · READY (CLICK A SCENE)</span>
-            <h3 id="np-title">Morning Focus</h3>
-            <p class="mono-label np-desc" id="np-desc">WARM DETUNED SINE PAD · ALL ZONES 45%</p>
+      <!-- Right: Dynamic Color-Shifting Live Preview Console -->
+      <div class="preview-card is-paused" id="synth-preview" data-active-scene="morning">
+        <div>
+          <h3 id="np-title">Morning Focus</h3>
+          <div class="meta-chips" id="np-meta">
+            <span>LOBBY</span>
+            <span>72 BPM</span>
+            <span>LOW VOLUME</span>
           </div>
-
-          <button type="button" id="synth-play-btn" class="neo-btn neo-btn-ink play-btn">
-            <span id="synth-play-label">▶ PLAY</span>
-          </button>
         </div>
 
-        <!-- Equalizer Bars (Animate ONLY while audio is playing) -->
-        <div class="synth-eq-stage" id="synth-eq" aria-hidden="true">
-          {Array.from({ length: 18 }).map(() => (
-            <div class="eq-col"><i class="eq-bar"></i></div>
+        <!-- 22-Bar Live Equalizer (Animates ONLY while audio plays) -->
+        <div class="synth-eq" id="synth-eq" aria-hidden="true">
+          {Array.from({ length: 22 }).map(() => (
+            <i class="eq-bar"></i>
           ))}
         </div>
 
-        <!-- Volume Slider + Auto-Duck Paging Demo -->
-        <div class="synth-controls">
-          <div class="vol-wrap">
-            <div class="vol-head">
-              <label for="synth-volume" class="mono-label">MASTER VOLUME</label>
-              <strong class="mono-label" id="synth-vol-val">70%</strong>
-            </div>
-            <input
-              type="range"
-              id="synth-volume"
-              min="0"
-              max="100"
-              value="70"
-              class="neo-slider"
-              aria-label="Synthesizer volume"
-            />
-          </div>
-
-          <button type="button" id="duck-demo-btn" class="neo-btn neo-btn-white duck-btn">
-            <span id="duck-demo-label">🔔 Test Auto-Duck Chime</span>
+        <!-- Play/Stop + Volume + Auto-Duck Chime + NOW PLAYING -->
+        <div class="ctl-row">
+          <button type="button" id="synth-play-btn" class="neo-btn neo-btn-white ctl-btn">
+            <span id="synth-play-label">▶ Play sound</span>
           </button>
+
+          <button type="button" id="duck-demo-btn" class="neo-btn neo-btn-ink ctl-btn">
+            <span id="duck-demo-label">🔔 Auto-Duck</span>
+          </button>
+
+          <label class="vol-control">
+            <span>VOL</span>
+            <input type="range" id="synth-volume" min="0" max="100" value="65" aria-label="Volume" />
+          </label>
+
+          <span class="np-pill" id="np-status">PICK A SCENE TO HEAR IT</span>
         </div>
       </div>
     </div>
@@ -103,14 +75,13 @@
 <script is:inline>
   (() => {
     const preview = document.getElementById('synth-preview');
-    const sceneBtns = Array.from(document.querySelectorAll('.scene-pick'));
+    const sceneBtns = Array.from(document.querySelectorAll('#scene-opts .scene-opt'));
     const playBtn = document.getElementById('synth-play-btn');
     const playLabel = document.getElementById('synth-play-label');
-    const npStatus = document.getElementById('np-status');
     const npTitle = document.getElementById('np-title');
-    const npDesc = document.getElementById('np-desc');
+    const npMeta = document.getElementById('np-meta');
+    const npStatus = document.getElementById('np-status');
     const volSlider = document.getElementById('synth-volume');
-    const volVal = document.getElementById('synth-vol-val');
     const duckBtn = document.getElementById('duck-demo-btn');
     const duckLabel = document.getElementById('duck-demo-label');
     const eqBars = Array.from(document.querySelectorAll('#synth-eq .eq-bar'));
@@ -120,27 +91,27 @@
     const sceneMeta = {
       morning: {
         name: 'Morning Focus',
-        desc: 'SOFT SINE PAD · WARM CMAJ9 PROGRESSION',
-        barColor: '#2B3FFF',
+        bg: '#00E5A0',
+        chips: ['LOBBY', '72 BPM', 'SOFT SINE PAD'],
         speed: 0.06,
       },
       jazz: {
         name: 'Warm Jazz',
-        desc: 'JAZZ 7TH CHORDS + WALKING BASS · 96 BPM',
-        barColor: '#FFE500',
+        bg: '#FF4D3D',
+        chips: ['CAFÉ', '96 BPM', 'CHORDS + WALKING BASS'],
         speed: 0.12,
       },
       deep: {
         name: 'Deep Work',
-        desc: 'LOW-PASS FILTERED NOISE DRONE · FOCUS BED',
-        barColor: '#00E5A0',
+        bg: '#C39BFF',
+        chips: ['STUDIO', '60 BPM', 'FILTERED DRONE'],
         speed: 0.045,
       },
       friday: {
         name: 'Friday Buzz',
-        desc: '122 BPM KICK / HAT / FUNKY BASS GROOVE',
-        barColor: '#FF4D3D',
-        speed: 0.18,
+        bg: '#FFE500',
+        chips: ['ALL ZONES', '122 BPM', 'HIGH ENERGY BEAT'],
+        speed: 0.19,
       },
     };
 
@@ -150,7 +121,7 @@
     let isPlaying = false;
     let isDucking = false;
     let currentScene = 'morning';
-    let volume = 0.7;
+    let volume = 0.65;
     let activeTimers = [];
     let activeNodes = [];
     let eqRaf = null;
@@ -167,321 +138,201 @@
         musicGain.connect(masterGain);
         masterGain.connect(audioCtx.destination);
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function hz(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
     function stopEngine() {
       activeTimers.forEach((id) => clearInterval(id));
       activeTimers = [];
-      activeNodes.forEach((node) => {
+      activeNodes.forEach((n) => {
         try {
-          if (typeof node.stop === 'function') node.stop();
-          node.disconnect();
+          if (typeof n.stop === 'function') n.stop();
+          n.disconnect();
         } catch (_) {}
       });
       activeNodes = [];
     }
 
-    function createNoiseBuffer(ctx, durationSec = 2) {
-      const len = Math.floor(ctx.sampleRate * durationSec);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    function playTone(freq, t, dur, type, vol) {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(musicGain);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+    }
+
+    function playNoiseHit(t, dur, vol, hpFreq) {
+      const len = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = buf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < len; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + white * 0.029;
-        b1 = 0.985 * b1 + white * 0.032;
-        b2 = 0.950 * b2 + white * 0.048;
-        data[i] = (b0 + b1 + b2 + white * 0.08) * 0.6;
-      }
-      return buf;
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'highpass';
+      filt.frequency.setValueAtTime(hpFreq, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(filt);
+      filt.connect(g);
+      g.connect(musicGain);
+      src.start(t);
     }
 
-    // 1. Morning Focus: Lush soft sine pad chords
-    function startMorningFocus() {
+    function playKick(t) {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, t);
+      osc.frequency.exponentialRampToValueAtTime(40, t + 0.14);
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      osc.connect(g);
+      g.connect(musicGain);
+      osc.start(t);
+      osc.stop(t + 0.28);
+    }
+
+    // 1. Morning Focus: Lush soft sine pad
+    function startMorning() {
+      let k = 0;
       const chords = [
-        [261.63, 329.63, 392.0, 493.88, 587.33], // Cmaj9
-        [220.0, 261.63, 329.63, 392.0, 493.88],  // Am9
-        [174.61, 220.0, 261.63, 329.63, 392.0],  // Fmaj9
-        [196.0, 246.94, 293.66, 392.0, 440.0],   // G6add9
+        [60, 64, 67, 71, 74],
+        [57, 60, 64, 67, 71],
+        [53, 57, 60, 64, 67],
+        [55, 59, 62, 67, 69],
       ];
-      let idx = 0;
-
-      function triggerChord() {
-        const now = audioCtx.currentTime;
-        const notes = chords[idx % chords.length];
-        idx++;
-        const lp = audioCtx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(760, now);
-        lp.connect(musicGain);
-        activeNodes.push(lp);
-
-        notes.forEach((freq, nIdx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = nIdx === 0 ? 'sine' : 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.detune.setValueAtTime((nIdx - 2) * 4, now);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.055, now + 0.85);
-          g.gain.setValueAtTime(0.05, now + 2.1);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-          osc.connect(g);
-          g.connect(lp);
-          osc.start(now);
-          osc.stop(now + 3.3);
-          activeNodes.push(osc, g);
-        });
+      function step() {
+        const t = audioCtx.currentTime + 0.04;
+        chords[k++ % chords.length].forEach((n) => playTone(hz(n), t, 3.5, 'sine', 0.065));
       }
-
-      triggerChord();
-      activeTimers.push(setInterval(triggerChord, 2800));
+      step();
+      activeTimers.push(setInterval(step, 3000));
     }
 
-    // 2. Warm Jazz: Rhodes-like 7th chords + walking bass at 96 BPM
-    function startWarmJazz() {
-      const beatMs = (60 / 96) * 1000;
-      const bars = [
-        { chord: [293.66, 349.23, 440.0, 523.25], bass: [146.83, 174.61, 196.0, 207.65] }, // Dm7
-        { chord: [246.94, 349.23, 392.0, 440.0], bass: [196.0, 174.61, 164.81, 146.83] }, // G9
-        { chord: [261.63, 329.63, 392.0, 493.88], bass: [130.81, 164.81, 196.0, 220.0] }, // Cmaj7
-        { chord: [220.0, 277.18, 329.63, 392.0], bass: [220.0, 196.0, 164.81, 155.56] },  // A7
+    // 2. Warm Jazz: 7th chords + walking bass + jazz brush hat (96 BPM)
+    function startJazz() {
+      const CH = [
+        [62, 65, 69, 72],
+        [55, 59, 62, 65],
+        [60, 64, 67, 71],
+        [57, 61, 64, 67],
       ];
-      let step = 0;
-
-      function tick() {
-        const now = audioCtx.currentTime;
-        const bar = bars[Math.floor(step / 4) % bars.length];
-        const beatInBar = step % 4;
-        step++;
-
-        // Walking upright bass every beat
-        const bFreq = bar.bass[beatInBar];
-        const bOsc = audioCtx.createOscillator();
-        const bFilt = audioCtx.createBiquadFilter();
-        const bGain = audioCtx.createGain();
-        bOsc.type = 'triangle';
-        bOsc.frequency.setValueAtTime(bFreq, now);
-        bFilt.type = 'lowpass';
-        bFilt.frequency.setValueAtTime(420, now);
-        bGain.gain.setValueAtTime(0.001, now);
-        bGain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        bOsc.connect(bFilt);
-        bFilt.connect(bGain);
-        bGain.connect(musicGain);
-        bOsc.start(now);
-        bOsc.stop(now + 0.5);
-
-        // Warm jazz chord comping on beats 0 and 2 (swing feel)
-        if (beatInBar === 0 || beatInBar === 2) {
-          const offset = beatInBar === 2 ? 0.06 : 0;
-          bar.chord.forEach((f) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now + offset);
-            g.gain.setValueAtTime(0.0001, now + offset);
-            g.gain.linearRampToValueAtTime(0.055, now + offset + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.95);
-            osc.connect(g);
-            g.connect(musicGain);
-            osc.start(now + offset);
-            osc.stop(now + offset + 1.0);
-          });
+      const RT = [50, 43, 48, 45];
+      let k = 0;
+      function step() {
+        const t = audioCtx.currentTime + 0.04;
+        const bar = Math.floor(k / 4) % 4;
+        const beat = k % 4;
+        k++;
+        playTone(hz(RT[bar] - 12 + [0, 3, 7, 5][beat]), t, 0.5, 'triangle', 0.24);
+        if (beat % 2 === 0) {
+          CH[bar].forEach((n) => playTone(hz(n), t, 0.9, 'triangle', 0.05));
         }
+        playNoiseHit(t, 0.05, 0.06, 7000);
       }
-
-      tick();
-      activeTimers.push(setInterval(tick, beatMs));
+      step();
+      activeTimers.push(setInterval(step, 625));
     }
 
-    // 3. Deep Work: Filtered warm noise drone + harmonic hum
-    function startDeepWork() {
-      const now = audioCtx.currentTime;
-      const noiseSrc = audioCtx.createBufferSource();
-      noiseSrc.buffer = createNoiseBuffer(audioCtx, 3);
-      noiseSrc.loop = true;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(380, now);
-      filter.Q.setValueAtTime(2.5, now);
-
-      // Slow LFO sweeping filter cutoff gently
-      const lfo = audioCtx.createOscillator();
-      const lfoGain = audioCtx.createGain();
-      lfo.frequency.setValueAtTime(0.16, now);
-      lfoGain.gain.setValueAtTime(170, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(filter.frequency);
-
-      const noiseGain = audioCtx.createGain();
-      noiseGain.gain.setValueAtTime(0.001, now);
-      noiseGain.gain.linearRampToValueAtTime(0.24, now + 0.6);
-
-      noiseSrc.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(musicGain);
-
-      // Cozy subtle fifth drone (A2 + E3)
-      const d1 = audioCtx.createOscillator();
-      const d2 = audioCtx.createOscillator();
-      const dGain = audioCtx.createGain();
-      d1.type = 'sine';
-      d2.type = 'sine';
-      d1.frequency.setValueAtTime(110, now);
-      d2.frequency.setValueAtTime(164.81, now);
-      dGain.gain.setValueAtTime(0.001, now);
-      dGain.gain.linearRampToValueAtTime(0.05, now + 0.8);
-      d1.connect(dGain);
-      d2.connect(dGain);
-      dGain.connect(musicGain);
-
-      noiseSrc.start(now);
-      lfo.start(now);
-      d1.start(now);
-      d2.start(now);
-      activeNodes.push(noiseSrc, filter, lfo, lfoGain, noiseGain, d1, d2, dGain);
+    // 3. Deep Work: Filtered warm noise drone + fifth hum
+    function startDeep() {
+      let k = 0;
+      function step() {
+        const t = audioCtx.currentTime + 0.04;
+        playTone(55, t, 4.6, 'sine', 0.14);
+        playTone(82.41, t, 4.6, 'sine', 0.075);
+        playNoiseHit(t, 4.1, 0.03, 420);
+        k++;
+      }
+      step();
+      activeTimers.push(setInterval(step, 3900));
     }
 
-    // 4. Friday Buzz: 122 BPM kick / hi-hat / bass beat
-    function startFridayBuzz() {
-      const sixteenthMs = (60 / 122 / 4) * 1000;
-      const hatBuf = createNoiseBuffer(audioCtx, 0.25);
-      // 16-step funky bass pattern (Hz, 0 = rest)
-      const bassNotes = [65.41, 0, 65.41, 0, 77.78, 0, 87.31, 98.0, 65.41, 0, 116.54, 0, 98.0, 0, 87.31, 77.78];
-      let step = 0;
-
-      function tick() {
-        const now = audioCtx.currentTime;
-        const s = step % 16;
-        step++;
-
-        // Four-on-the-floor punchy kick (steps 0, 4, 8, 12)
-        if (s % 4 === 0) {
-          const kOsc = audioCtx.createOscillator();
-          const kGain = audioCtx.createGain();
-          kOsc.type = 'sine';
-          kOsc.frequency.setValueAtTime(145, now);
-          kOsc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
-          kGain.gain.setValueAtTime(0.36, now);
-          kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          kOsc.connect(kGain);
-          kGain.connect(musicGain);
-          kOsc.start(now);
-          kOsc.stop(now + 0.24);
-        }
-
-        // Crisp hi-hat on off-beats & 16th groove
-        if (s % 2 === 1 || s % 4 === 2) {
-          const hSrc = audioCtx.createBufferSource();
-          hSrc.buffer = hatBuf;
-          const hp = audioCtx.createBiquadFilter();
-          hp.type = 'highpass';
-          hp.frequency.setValueAtTime(6800, now);
-          const hGain = audioCtx.createGain();
-          const open = s % 4 === 2;
-          hGain.gain.setValueAtTime(open ? 0.14 : 0.06, now);
-          hGain.gain.exponentialRampToValueAtTime(0.001, now + (open ? 0.13 : 0.045));
-          hSrc.connect(hp);
-          hp.connect(hGain);
-          hGain.connect(musicGain);
-          hSrc.start(now);
-          hSrc.stop(now + 0.16);
-        }
-
-        // Funky filtered synth bassline
-        const bf = bassNotes[s];
-        if (bf > 0) {
-          const bOsc = audioCtx.createOscillator();
-          const bFilt = audioCtx.createBiquadFilter();
-          const bGain = audioCtx.createGain();
-          bOsc.type = 'sawtooth';
-          bOsc.frequency.setValueAtTime(bf, now);
-          bFilt.type = 'lowpass';
-          bFilt.frequency.setValueAtTime(920, now);
-          bFilt.frequency.exponentialRampToValueAtTime(240, now + 0.16);
-          bGain.gain.setValueAtTime(0.14, now);
-          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-          bOsc.connect(bFilt);
-          bFilt.connect(bGain);
-          bGain.connect(musicGain);
-          bOsc.start(now);
-          bOsc.stop(now + 0.22);
-        }
+    // 4. Friday Buzz: 122 BPM kick + snare + crisp hat + funky bass
+    function startFriday() {
+      const bass = [45, 45, 57, 45, 48, 48, 60, 52];
+      let k = 0;
+      function step() {
+        const t = audioCtx.currentTime + 0.04;
+        const s = k++;
+        if (s % 4 === 0) playKick(t);
+        if (s % 4 === 2) playNoiseHit(t, 0.05, 0.14, 7000);
+        if (s % 8 === 4) playNoiseHit(t, 0.12, 0.24, 1500);
+        if (s % 2 === 0) playTone(hz(bass[(s / 2) % bass.length]), t, 0.13, 'triangle', 0.2);
       }
-
-      tick();
-      activeTimers.push(setInterval(tick, sixteenthMs));
+      step();
+      activeTimers.push(setInterval(step, 123));
     }
 
     function updateUI() {
       const meta = sceneMeta[currentScene];
+      preview.style.backgroundColor = meta.bg;
       preview.dataset.activeScene = currentScene;
+      preview.classList.toggle('is-paused', !isPlaying);
       npTitle.textContent = meta.name;
-      npDesc.textContent = meta.desc;
-      playLabel.textContent = isPlaying ? '■ STOP' : '▶ PLAY';
+      npMeta.innerHTML = meta.chips.map((c) => `<span>${c}</span>`).join('');
+      playLabel.textContent = isPlaying ? '■ Stop sound' : '▶ Play sound';
       npStatus.textContent = isPlaying
         ? isDucking
-          ? 'NOW PLAYING · ANNOUNCEMENT DUCKING (18%)'
-          : `NOW PLAYING · ${meta.name.toUpperCase()}`
-        : 'PAUSED · CLICK PLAY OR ANY SCENE';
+          ? 'DUCKING MUSIC TO 18%…'
+          : `NOW PLAYING: ${meta.name.toUpperCase()}`
+        : 'PICK A SCENE TO HEAR IT';
 
-      sceneBtns.forEach((b) => {
-        const active = b.dataset.scene === currentScene;
-        b.classList.toggle('is-selected', active);
-        const arrow = b.querySelector('.pick-arrow');
-        if (arrow) arrow.textContent = active && isPlaying ? '❚❚' : '▶';
-      });
-
-      eqBars.forEach((bar) => {
-        bar.style.backgroundColor = meta.barColor;
+      sceneBtns.forEach((btn) => {
+        const active = btn.dataset.scene === currentScene;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const icon = btn.querySelector('.opt-play');
+        if (icon) icon.textContent = active && isPlaying ? '❚❚' : '▶';
       });
     }
 
-    function setIdleBars() {
+    function resetBars() {
       eqBars.forEach((bar) => {
-        bar.style.transform = 'scaleY(0.1)';
+        bar.style.transform = 'scaleY(0.12)';
       });
     }
 
     function animateEq() {
       if (!isPlaying) {
-        setIdleBars();
+        resetBars();
         eqRaf = null;
         return;
       }
       const meta = sceneMeta[currentScene];
       eqTick += meta.speed;
-      const ampScale = (0.25 + volume * 0.75) * (isDucking ? 0.35 : 1);
-
+      const scale = (0.28 + volume * 0.72) * (isDucking ? 0.3 : 1);
       eqBars.forEach((bar, i) => {
         const v =
           0.5 +
-          0.34 * Math.sin(eqTick * 2.1 + i * 0.58) +
-          0.16 * Math.cos(eqTick * 3.5 - i * 0.95);
-        const clamped = Math.max(0.12, Math.min(1, v * ampScale));
-        bar.style.transform = `scaleY(${clamped.toFixed(3)})`;
+          0.35 * Math.sin(eqTick * 2.2 + i * 0.55) +
+          0.15 * Math.cos(eqTick * 3.4 - i * 0.9);
+        const h = Math.max(0.14, Math.min(1, v * scale));
+        bar.style.transform = `scaleY(${h.toFixed(3)})`;
       });
-
       eqRaf = requestAnimationFrame(animateEq);
     }
 
-    function playScene(sceneKey) {
+    function startScene(key) {
       ensureAudio();
       stopEngine();
-      currentScene = sceneKey;
+      currentScene = key;
       isPlaying = true;
-
-      if (sceneKey === 'morning') startMorningFocus();
-      else if (sceneKey === 'jazz') startWarmJazz();
-      else if (sceneKey === 'deep') startDeepWork();
-      else if (sceneKey === 'friday') startFridayBuzz();
-
+      if (key === 'morning') startMorning();
+      else if (key === 'jazz') startJazz();
+      else if (key === 'deep') startDeep();
+      else if (key === 'friday') startFriday();
       updateUI();
       if (!eqRaf) animateEq();
     }
@@ -493,76 +344,68 @@
         cancelAnimationFrame(eqRaf);
         eqRaf = null;
       }
-      setIdleBars();
+      resetBars();
       updateUI();
     }
 
-    // Clicking a mood scene ALWAYS starts audio for that scene (user gesture!)
     sceneBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.scene;
-        if (key) playScene(key);
+        if (key) startScene(key);
       });
     });
 
     playBtn.addEventListener('click', () => {
       if (isPlaying) stopPlayback();
-      else playScene(currentScene);
+      else startScene(currentScene);
     });
 
-    if (volSlider && volVal) {
+    if (volSlider) {
       volSlider.addEventListener('input', () => {
-        const pct = Number(volSlider.value);
-        volume = pct / 100;
-        volVal.textContent = `${pct}%`;
+        volume = Number(volSlider.value) / 100;
         if (masterGain && audioCtx) {
           masterGain.gain.setTargetAtTime(volume, audioCtx.currentTime, 0.03);
         }
       });
     }
 
-    // Bonus Auto-Ducking Chime Demo (works while playing OR standalone!)
     if (duckBtn && duckLabel) {
       duckBtn.addEventListener('click', () => {
         ensureAudio();
         if (isDucking) return;
         isDucking = true;
-        duckLabel.textContent = '🎙️ Ducking Active…';
+        duckLabel.textContent = '🎙️ Ducking…';
         const now = audioCtx.currentTime;
-
         if (musicGain) {
           musicGain.gain.cancelScheduledValues(now);
           musicGain.gain.setValueAtTime(musicGain.gain.value, now);
-          musicGain.gain.linearRampToValueAtTime(0.18, now + 0.2);
-          musicGain.gain.setValueAtTime(0.18, now + 2.0);
-          musicGain.gain.linearRampToValueAtTime(1.0, now + 2.6);
+          musicGain.gain.linearRampToValueAtTime(0.18, now + 0.18);
+          musicGain.gain.setValueAtTime(0.18, now + 1.9);
+          musicGain.gain.linearRampToValueAtTime(1.0, now + 2.5);
         }
-
-        // 3-note boutique airport/hotel announcement chime
         [783.99, 987.77, 1174.66].forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const g = audioCtx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + 0.12 + idx * 0.16);
-          g.gain.setValueAtTime(0.001, now + 0.12 + idx * 0.16);
-          g.gain.linearRampToValueAtTime(0.16, now + 0.14 + idx * 0.16);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.72 + idx * 0.16);
+          osc.frequency.setValueAtTime(freq, now + 0.1 + idx * 0.15);
+          g.gain.setValueAtTime(0.001, now + 0.1 + idx * 0.15);
+          g.gain.linearRampToValueAtTime(0.16, now + 0.12 + idx * 0.15);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.68 + idx * 0.15);
           osc.connect(g);
           g.connect(masterGain);
-          osc.start(now + 0.12 + idx * 0.16);
-          osc.stop(now + 0.78 + idx * 0.16);
+          osc.start(now + 0.1 + idx * 0.15);
+          osc.stop(now + 0.72 + idx * 0.15);
         });
-
         updateUI();
         setTimeout(() => {
           isDucking = false;
-          duckLabel.textContent = '🔔 Test Auto-Duck Chime';
+          duckLabel.textContent = '🔔 Auto-Duck';
           updateUI();
-        }, 2700);
+        }, 2600);
       });
     }
 
-    setIdleBars();
+    resetBars();
     updateUI();
   })();
 </script>
@@ -570,15 +413,15 @@
 <style>
   .black-band {
     background: var(--ink);
-    color: var(--white);
+    color: var(--cream);
   }
 
   .title-light {
-    color: var(--white);
+    color: var(--cream);
   }
 
   .sub-light {
-    color: #d4d4d4;
+    color: #d6d0c4;
   }
 
   .badge-yellow {
@@ -587,244 +430,151 @@
     box-shadow: 3px 3px 0 var(--coral);
   }
 
-  .synth-grid {
+  .picker-grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.8fr 1.2fr;
     gap: 28px;
     align-items: stretch;
   }
 
-  .scene-stack {
+  .opts-col {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
-  .scene-pick {
-    width: 100%;
+  .scene-opt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    text-align: left;
+    border: 2.5px solid var(--cream);
+    border-radius: 16px;
+    padding: 18px 22px;
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    border: 2.5px solid var(--white);
-    background: #1f1f1f;
-    color: var(--white);
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 4px 4px 0 var(--white);
-    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    justify-content: space-between;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
   }
 
-  .scene-pick:hover {
+  .scene-opt:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--yellow);
+    background: #1f1f1f;
   }
 
-  .scene-pick:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--white);
-  }
-
-  .scene-pick.is-selected {
-    background: var(--white);
+  .scene-opt[aria-pressed='true'] {
+    background: var(--cream);
     color: var(--ink);
-    border-color: var(--ink);
-    box-shadow: 5px 5px 0 var(--mint);
   }
 
-  .pick-dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2.5px solid var(--ink);
-    flex-shrink: 0;
-  }
-
-  .dot-yellow { background: var(--yellow); }
-  .dot-coral { background: var(--coral); }
-  .dot-blue { background: var(--blue); }
-  .dot-mint { background: var(--mint); }
-
-  .pick-copy {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .pick-copy strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 4px;
-  }
-
-  .pick-copy .mono-label {
-    font-size: 0.7rem;
-    opacity: 0.8;
-  }
-
-  .pick-arrow {
-    font-size: 1.1rem;
-    font-weight: 800;
-  }
-
-  /* Preview Panel (Solid Color Changes Per Scene!) */
-  .preview-panel {
+  .preview-card {
+    border: 2.5px solid var(--cream);
     border-radius: 24px;
-    border: 3px solid var(--white);
-    padding: 28px;
+    padding: 32px;
     color: var(--ink);
+    background: var(--mint);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
-    box-shadow: 7px 7px 0 var(--pink);
-    transition: background-color 0.22s ease;
+    min-height: 360px;
+    transition: background-color 0.2s ease;
   }
 
-  .preview-panel[data-active-scene='morning'] { background: var(--yellow); }
-  .preview-panel[data-active-scene='jazz'] { background: var(--coral); }
-  .preview-panel[data-active-scene='deep'] {
-    background: var(--blue);
-    color: var(--white);
+  .preview-card h3 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
-  .preview-panel[data-active-scene='deep'] h3 {
-    color: var(--white);
-  }
-  .preview-panel[data-active-scene='friday'] { background: var(--mint); }
 
-  .preview-top {
+  .meta-chips {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 10px;
+    margin-top: 14px;
   }
 
-  .np-tag {
+  .meta-chips :global(span) {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
     background: var(--white);
     color: var(--ink);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    padding: 4px 10px;
-    font-size: 0.72rem;
-    margin-bottom: 10px;
   }
 
-  .now-playing-box h3 {
-    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-    margin-bottom: 6px;
-  }
-
-  .np-desc {
-    font-size: 0.76rem;
-    opacity: 0.9;
-  }
-
-  .play-btn {
-    min-width: 126px;
-  }
-
-  /* Equalizer Stage */
-  .synth-eq-stage {
-    height: 146px;
-    background: var(--ink);
-    border: var(--border);
-    border-radius: 18px;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: repeat(18, 1fr);
-    gap: 7px;
-    align-items: end;
-  }
-
-  .eq-col {
-    height: 100%;
+  .synth-eq {
+    height: 120px;
     display: flex;
     align-items: flex-end;
+    gap: 5px;
+    padding: 8px 0;
   }
 
   .eq-bar {
-    display: block;
-    width: 100%;
+    flex: 1;
     height: 100%;
-    border-radius: 6px;
-    background: var(--blue);
-    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    border-radius: 4px;
     transform-origin: bottom center;
-    transform: scaleY(0.1);
+    transform: scaleY(0.12);
     will-change: transform;
   }
 
-  /* Controls Row */
-  .synth-controls {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 18px;
-    align-items: center;
-    background: var(--white);
-    color: var(--ink);
-    border: var(--border);
-    border-radius: 18px;
-    padding: 16px 18px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-
-  .vol-head {
+  .ctl-row {
     display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
-  .neo-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 14px;
-    border-radius: 10px;
-    background: var(--yellow);
-    border: 2.5px solid var(--ink);
+  .ctl-btn {
+    padding: 11px 18px;
+    font-size: 0.92rem;
+  }
+
+  .vol-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    background: var(--white);
+    border: var(--border);
+    border-radius: 14px;
+    padding: 9px 14px;
+  }
+
+  .vol-control input {
+    accent-color: var(--ink);
+    width: 110px;
     cursor: pointer;
   }
 
-  .neo-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: var(--coral);
-    border: 2.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-
-  .neo-slider::-moz-range-thumb {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: var(--coral);
-    border: 2.5px solid var(--ink);
-  }
-
-  .duck-btn {
-    padding: 12px 18px;
-    font-size: 0.9rem;
+  .np-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: var(--white);
+    color: var(--ink);
   }
 
   @media (max-width: 960px) {
-    .synth-grid {
+    .picker-grid {
       grid-template-columns: 1fr;
     }
-    .synth-controls {
-      grid-template-columns: 1fr;
-    }
-    .synth-eq-stage {
-      grid-template-columns: repeat(12, 1fr);
-    }
-    .synth-eq-stage .eq-col:nth-child(n + 13) {
-      display: none;
+    .preview-card {
+      padding: 24px;
     }
   }
 </style>

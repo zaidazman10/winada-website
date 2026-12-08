@@ -1,4 +1,5 @@
 :root {
+  --cream: #fff4e0;
   --yellow: #ffe500;
   --blue: #2b3fff;
   --coral: #ff4d3d;
@@ -11,14 +12,13 @@
   --border: 2.5px solid var(--ink);
   --shadow-btn: 4px 4px 0 var(--ink);
   --shadow-card: 6px 6px 0 var(--ink);
-  --shadow-lg: 8px 8px 0 var(--ink);
 
   --radius-btn: 14px;
-  --radius-card: 22px;
+  --radius-card: 24px;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -41,14 +41,14 @@ html {
 body {
   background: var(--yellow);
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.45;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1;
   letter-spacing: -0.04em;
   color: var(--ink);
 }
@@ -84,40 +84,40 @@ input {
   font-size: 0.78rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
   border: var(--border);
   background: var(--white);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   color: var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
 }
 
 .section-head {
-  max-width: 720px;
+  max-width: 780px;
   margin-bottom: 48px;
   text-align: left;
 }
 
 .section-title {
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2.25rem, 5vw, 3.85rem);
   margin-top: 14px;
   margin-bottom: 14px;
 }
 
 .section-sub {
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 500;
   max-width: 580px;
 }
@@ -128,7 +128,7 @@ input {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px 26px;
+  padding: 14px 24px;
   border-radius: var(--radius-btn);
   border: var(--border);
   font-family: var(--font-display);
@@ -137,18 +137,20 @@ input {
   letter-spacing: -0.02em;
   cursor: pointer;
   box-shadow: var(--shadow-btn);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
   user-select: none;
   white-space: nowrap;
 }
 
 .neo-btn:hover {
-  animation: btnWiggle 0.36s ease;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+  animation: btnWiggle 0.35s ease;
 }
 
 .neo-btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--ink);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .neo-btn-blue {
@@ -191,38 +193,34 @@ input {
 }
 
 .neo-card-tilt:hover {
-  transform: translate(-2px, -4px) rotate(-1.2deg);
+  transform: rotate(-1.5deg) translateY(-6px);
   box-shadow: 9px 9px 0 var(--ink);
 }
 
 @keyframes btnWiggle {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(-2.2deg) translateY(-2px); }
-  60% { transform: rotate(1.8deg) translateY(-2px); }
-  100% { transform: rotate(0deg) translateY(-1px); }
+  25% { rotate: -2deg; }
+  75% { rotate: 2deg; }
 }
 
-/* Expanding Click Ring Effect */
+/* Bold Ink-Bordered Filled Click Ring Effect */
 .click-ring {
   position: fixed;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 3.5px solid var(--ring-color, var(--coral));
+  border: 4px solid var(--ink);
+  background: var(--ring-bg, rgba(255, 77, 61, 0.35));
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%) scale(0.4);
-  animation: ringExpand 0.62s ease-out forwards;
+  transform: translate(-50%, -50%);
+  animation: ringExpand 0.78s ease-out forwards;
 }
 
 @keyframes ringExpand {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.4);
-  }
-  100% {
+  to {
+    width: 260px;
+    height: 260px;
     opacity: 0;
-    transform: translate(-50%, -50%) scale(5.4);
   }
 }
 

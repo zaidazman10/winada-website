@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
@@ -36,13 +36,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <slot />
 
     <script is:inline>
-      // Global Neo-Brutalist Click Ring + Tactile UI Click SFX
+      // Bold Neo-Brutalist Expanding Filled Click Rings + Tactile UI Blip
       (() => {
-        const ringColors = ['#FF4D3D', '#2B3FFF', '#00E5A0', '#C39BFF', '#FF8AD8', '#FFE500'];
+        const ringTints = ['#FF4D3D55', '#2B3FFF55', '#00E5A055', '#FF8AD855', '#C39BFF55'];
         let ringIndex = 0;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Global SFX state shared with Navbar SFX ON badge
         let sfxCtx = null;
         window.winadaSfx = {
           enabled: true,
@@ -73,16 +72,15 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           },
         };
 
-        document.addEventListener('pointerdown', (e) => {
+        document.addEventListener('click', (e) => {
           if (reduced) return;
-          const ring = document.createElement('span');
+          const ring = document.createElement('div');
           ring.className = 'click-ring';
           ring.style.left = `${e.clientX}px`;
           ring.style.top = `${e.clientY}px`;
-          ring.style.setProperty('--ring-color', ringColors[ringIndex % ringColors.length]);
-          ringIndex++;
+          ring.style.setProperty('--ring-bg', ringTints[ringIndex++ % ringTints.length]);
           document.body.appendChild(ring);
-          setTimeout(() => ring.remove(), 660);
+          setTimeout(() => ring.remove(), 800);
         });
       })();
     </script>

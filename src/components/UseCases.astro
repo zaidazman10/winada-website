@@ -2,35 +2,31 @@
 const cases = [
   {
     name: 'Coworking',
-    tag: 'MULTI-FLOOR HUBS',
-    bg: 'var(--yellow)',
-    shape: 'circle',
-    shapeColor: '#FF4D3D',
-    desc: 'Keep lobbies lively and focus floors serene — with instant all-floor announcements for community talks and events.',
+    bg: 'var(--blue)',
+    dark: true,
+    shape: 'square',
+    desc: 'Quiet focus floors, lively lounges, and one-tap announcements from one control.',
   },
   {
     name: 'Cafés',
-    tag: 'COFFEE & DINING',
-    bg: 'var(--mint)',
-    shape: 'triangle',
-    shapeColor: '#FFE500',
-    desc: 'Shift automatically from morning espresso chill to lunch rush buzz and golden-hour dinner grooves without staff touching a rack.',
+    bg: 'var(--coral)',
+    dark: false,
+    shape: 'circle',
+    desc: 'Warm playlists that follow the morning espresso pour right through evening rush.',
   },
   {
     name: 'Boutiques',
-    tag: 'RETAIL & SHOWROOMS',
-    bg: 'var(--pink)',
-    shape: 'half',
-    shapeColor: '#2B3FFF',
-    desc: 'Eliminate dead corners and stairwell echo with sub-millisecond synced sound from fitting rooms to storefront glass.',
+    bg: 'var(--mint)',
+    dark: false,
+    shape: 'triangle',
+    desc: 'Match the soundtrack to your brand across every room — zero stairwell echo.',
   },
   {
     name: 'Studios',
-    tag: 'WELLNESS & FITNESS',
-    bg: 'var(--white)',
-    shape: 'diamond',
-    shapeColor: '#C39BFF',
-    desc: 'Pump 122 BPM beats in the training room while reception stays tranquil — controlled with one swipe from a wall iPad.',
+    bg: 'var(--lilac)',
+    dark: false,
+    shape: 'arch',
+    desc: 'Separate rooms, clean announcements, high-energy classes beside calm lobbies.',
   },
 ];
 ---
@@ -38,34 +34,35 @@ const cases = [
 <section class="band blue-band" id="use-cases">
   <div class="container">
     <div class="section-head">
-      <span class="badge">03 / BUILT FOR REAL SPACES</span>
-      <h2 class="section-title blue-title">Spaces that sound unforgettable.</h2>
+      <span class="badge">BUILT FOR</span>
+      <h2 class="section-title blue-title">Every kind of space with a crowd.</h2>
       <p class="section-sub blue-sub">
-        Whether you run a 3-floor coworking hub or a sunlit neighborhood coffee bar, WiNada matches your building’s energy.
+        From multi-floor coworking hubs to sunlit specialty coffee bars and studios, WiNada fits how your venue moves.
       </p>
     </div>
 
     <div class="cases-grid">
       {cases.map((c) => (
-        <article class="neo-card neo-card-tilt case-card" style={`background:${c.bg};`}>
+        <article class={`neo-card neo-card-tilt case-card ${c.dark ? 'is-dark' : ''}`} style={`background:${c.bg};`}>
           <div class="case-geo" aria-hidden="true">
+            {c.shape === 'square' && (
+              <svg viewBox="0 0 90 90"><rect x="4" y="4" width="82" height="82" rx="18" fill="#FFE500" stroke="#121212" stroke-width="2.5" /></svg>
+            )}
             {c.shape === 'circle' && (
-              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill={c.shapeColor} stroke="#121212" stroke-width="3" /></svg>
+              <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="41" fill="#FFF4E0" stroke="#121212" stroke-width="2.5" /></svg>
             )}
             {c.shape === 'triangle' && (
-              <svg viewBox="0 0 80 80"><polygon points="40,8 72,70 8,70" fill={c.shapeColor} stroke="#121212" stroke-width="3" stroke-linejoin="round" /></svg>
+              <svg viewBox="0 0 90 90"><path d="M45 5 85 85H5Z" fill="#C39BFF" stroke="#121212" stroke-width="2.5" stroke-linejoin="round" /></svg>
             )}
-            {c.shape === 'half' && (
-              <svg viewBox="0 0 80 80"><path d="M8 58 A32 32 0 0 1 72 58 Z" fill={c.shapeColor} stroke="#121212" stroke-width="3" stroke-linejoin="round" /></svg>
-            )}
-            {c.shape === 'diamond' && (
-              <svg viewBox="0 0 80 80"><polygon points="40,6 74,40 40,74 6,40" fill={c.shapeColor} stroke="#121212" stroke-width="3" stroke-linejoin="round" /></svg>
+            {c.shape === 'arch' && (
+              <svg viewBox="0 0 90 90"><path d="M4 86V45a41 41 0 0 1 82 0v41Z" fill="#00E5A0" stroke="#121212" stroke-width="2.5" /></svg>
             )}
           </div>
 
-          <span class="mono-label case-tag">{c.tag}</span>
-          <h3>{c.name}</h3>
-          <p>{c.desc}</p>
+          <div>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+          </div>
         </article>
       ))}
     </div>
@@ -93,15 +90,20 @@ const cases = [
 
   .case-card {
     padding: 26px;
+    min-height: 300px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .case-card.is-dark,
+  .case-card.is-dark h3 {
+    color: var(--white);
   }
 
   .case-geo {
-    width: 66px;
-    height: 66px;
-    margin-bottom: 6px;
+    width: 90px;
+    height: 90px;
   }
 
   .case-geo svg {
@@ -110,23 +112,15 @@ const cases = [
     display: block;
   }
 
-  .case-tag {
-    font-size: 0.7rem;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    border-radius: 8px;
-    padding: 3px 8px;
-    align-self: flex-start;
-  }
-
   .case-card h3 {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
   }
 
   .case-card p {
-    font-size: 0.94rem;
-    font-weight: 600;
-    line-height: 1.55;
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   @media (max-width: 1040px) {
@@ -135,7 +129,7 @@ const cases = [
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 580px) {
     .cases-grid {
       grid-template-columns: 1fr;
     }

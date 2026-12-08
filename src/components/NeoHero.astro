@@ -2,181 +2,130 @@
 ---
 
 <section class="band hero-band" id="top">
-  <!-- Big Flat Neo-Brutalist Geometric Shapes -->
-  <div class="geo-circle" aria-hidden="true"></div>
-  <div class="geo-half" aria-hidden="true"></div>
-  <svg class="geo-triangle" viewBox="0 0 160 140" fill="none" aria-hidden="true">
-    <polygon points="80,8 152,132 8,132" fill="#00E5A0" stroke="#121212" stroke-width="3.5" stroke-linejoin="round" />
-  </svg>
-
   <div class="container hero-grid">
-    <!-- Left Column: Bold Left-Aligned Typography + CTAs + Stats -->
+    <!-- Left Column: Monumental Left-Aligned Headline + CTAs + Punchy Stats -->
     <div class="hero-left">
-      <span class="badge">● MULTI-ZONE AUDIO OS · ZERO APPS</span>
+      <span class="badge hero-tag">● MULTI-ZONE AUDIO OPERATING SYSTEM</span>
 
       <h1 class="hero-title">
         Sound that makes every room
-        <span class="coral-highlight">come alive.</span>
+        <mark class="coral-highlight">come alive.</mark>
       </h1>
 
       <p class="hero-copy">
         WiNada turns multi-floor coworking hubs, cafés, boutiques, and studios into
-        effortlessly synced soundscapes — with one-tap mood scenes, auto-ducking
-        announcements, and instant browser control from any screen.
+        effortlessly synchronized acoustic worlds — with one-tap mood scenes, instant
+        auto-ducking announcements, and zero-app browser control.
       </p>
 
       <div class="hero-btns">
         <a href="#mood-picker" class="neo-btn neo-btn-blue">
-          <span>▶ Play the Live Console</span>
+          <span>Play the Live Console ▶</span>
         </a>
         <a href="#cta" class="neo-btn neo-btn-white">
           <span>Configure Your Space →</span>
         </a>
       </div>
 
-      <!-- Bold Stats Row -->
+      <!-- Crisp Open Stats Row -->
       <div class="hero-stats">
-        <div class="stat-box">
-          <strong>&lt; 0.5 ms</strong>
-          <span class="mono-label">SYNC DRIFT</span>
+        <div class="stat-col">
+          <b>12+</b>
+          <span class="mono-label">ZONES PER VENUE</span>
         </div>
-        <div class="stat-box">
-          <strong>1-TAP</strong>
-          <span class="mono-label">AUTO-DUCKING</span>
+        <div class="stat-col">
+          <b>1 tap</b>
+          <span class="mono-label">TO SWITCH MOOD</span>
         </div>
-        <div class="stat-box">
-          <strong>24 / 7</strong>
-          <span class="mono-label">LOCAL EDGE</span>
+        <div class="stat-col">
+          <b>0</b>
+          <span class="mono-label">APPS TO INSTALL</span>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: 3 Colorful Floating Zone Cards + Rotating LIVE • SYNCED Sticker -->
-    <div class="hero-right">
-      <!-- Rotating Circular Sticker -->
-      <div class="sync-sticker" aria-hidden="true">
-        <svg viewBox="0 0 120 120" class="sticker-spin">
+    <!-- Right Column: Pulsing Concentric Speaker Sun + Staggered Floating Zone Cards + Rotating Stamp -->
+    <aside class="hero-stage" aria-label="Live zones preview">
+      <!-- Pulsing 3-Ring Concentric Speaker Sun -->
+      <svg class="speaker-sun" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="145" fill="#FFFFFF" stroke="#121212" stroke-width="2.5" />
+        <circle cx="150" cy="150" r="98" fill="#FF4D3D" stroke="#121212" stroke-width="2.5" />
+        <circle cx="150" cy="150" r="52" fill="#2B3FFF" stroke="#121212" stroke-width="2.5" />
+      </svg>
+
+      <!-- Staggered Floating Zone Cards -->
+      <article class="zone-card z1">
+        <div class="z-head">
+          <h3>Lobby</h3>
+          <span class="mono-label z-vol">72%</span>
+        </div>
+        <small class="mono-label">SCENE: MORNING FOCUS</small>
+        <div class="stage-eq" data-fill-eq="20" aria-hidden="true"></div>
+      </article>
+
+      <article class="zone-card z2">
+        <div class="z-head">
+          <h3>Café</h3>
+          <span class="mono-label z-vol">64%</span>
+        </div>
+        <small class="mono-label">SCENE: WARM JAZZ</small>
+        <div class="stage-eq" data-fill-eq="20" aria-hidden="true"></div>
+      </article>
+
+      <article class="zone-card z3">
+        <div class="z-head">
+          <h3>Studio</h3>
+          <span class="mono-label z-vol">38%</span>
+        </div>
+        <small class="mono-label">SCENE: DEEP WORK</small>
+        <div class="stage-eq" data-fill-eq="20" aria-hidden="true"></div>
+      </article>
+
+      <!-- Rotating Circular LIVE • SYNCED Play Stamp -->
+      <a href="#mood-picker" class="sync-stamp" aria-label="Jump to Live Console">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <circle cx="70" cy="70" r="66" fill="#FF4D3D" stroke="#121212" stroke-width="2.5" />
           <defs>
-            <path id="stickerCircle" d="M 60,60 m -41,0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" />
+            <path id="heroStampPath" d="M 70 70 m -48 0 a 48 48 0 1 1 96 0 a 48 48 0 1 1 -96 0" />
           </defs>
-          <circle cx="60" cy="60" r="56" fill="#00E5A0" stroke="#121212" stroke-width="3" />
-          <circle cx="60" cy="60" r="24" fill="#FFE500" stroke="#121212" stroke-width="2.5" />
-          <text fill="#121212" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="2.2">
-            <textPath href="#stickerCircle" startOffset="2%">LIVE • SYNCED • LIVE • SYNCED •</textPath>
-          </text>
+          <g class="stamp-spin">
+            <text fill="#121212" font-family="DM Mono, monospace" font-size="11.5" font-weight="500" letter-spacing="2.2">
+              <textPath href="#heroStampPath" startOffset="2%">LIVE • SYNCED • LIVE • SYNCED •</textPath>
+            </text>
+          </g>
+          <circle cx="70" cy="70" r="23" fill="#FFE500" stroke="#121212" stroke-width="2.5" />
+          <path d="M 64 59 L 83 70 L 64 81 Z" fill="#121212" />
         </svg>
-        <span class="sticker-center">⚡</span>
-      </div>
-
-      <!-- Zone Card 1: Lobby -->
-      <article class="neo-card neo-card-tilt zone-float z-lobby">
-        <div class="z-top">
-          <div>
-            <span class="mono-label z-floor">ZONE 01 · 1F</span>
-            <h3>Lobby</h3>
-          </div>
-          <!-- Concentric Speaker Circles -->
-          <div class="speaker-rings" aria-hidden="true">
-            <span><span></span></span>
-          </div>
-        </div>
-        <div class="z-mid">
-          <span class="mono-label z-track">MORNING BOSSA · 72%</span>
-          <div class="hero-eq" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-      </article>
-
-      <!-- Zone Card 2: Café -->
-      <article class="neo-card neo-card-tilt zone-float z-cafe">
-        <div class="z-top">
-          <div>
-            <span class="mono-label z-floor">ZONE 02 · 2F</span>
-            <h3>Café</h3>
-          </div>
-          <div class="speaker-rings" aria-hidden="true">
-            <span><span></span></span>
-          </div>
-        </div>
-        <div class="z-mid">
-          <span class="mono-label z-track">WARM JAZZ · 64%</span>
-          <div class="hero-eq eq-alt" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-      </article>
-
-      <!-- Zone Card 3: Studio -->
-      <article class="neo-card neo-card-tilt zone-float z-studio">
-        <div class="z-top">
-          <div>
-            <span class="mono-label z-floor">ZONE 03 · 3F</span>
-            <h3>Studio</h3>
-          </div>
-          <div class="speaker-rings" aria-hidden="true">
-            <span><span></span></span>
-          </div>
-        </div>
-        <div class="z-mid">
-          <span class="mono-label z-track">DEEP WORK · 38%</span>
-          <div class="hero-eq eq-slow" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-      </article>
-    </div>
+      </a>
+    </aside>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-fill-eq]').forEach((el) => {
+      const count = Number(el.dataset.fillEq || 20);
+      if (el.children.length) return;
+      for (let i = 0; i < count; i++) {
+        const bar = document.createElement('i');
+        bar.style.setProperty('--h', `${35 + Math.round(Math.random() * 65)}%`);
+        bar.style.setProperty('--d', `${(0.45 + Math.random() * 0.85).toFixed(2)}s`);
+        el.appendChild(bar);
+      }
+    });
+  })();
+</script>
 
 <style>
   .hero-band {
     background: var(--yellow);
-    padding: 44px 0 68px;
-  }
-
-  /* Flat Geometric Decorations */
-  .geo-circle {
-    position: absolute;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: var(--pink);
-    border: var(--border);
-    top: -90px;
-    right: -70px;
-    z-index: 0;
-  }
-
-  .geo-half {
-    position: absolute;
-    width: 220px;
-    height: 110px;
-    border-radius: 220px 220px 0 0;
-    background: var(--blue);
-    border: var(--border);
-    border-bottom: none;
-    bottom: 0;
-    left: -40px;
-    z-index: 0;
-  }
-
-  .geo-triangle {
-    position: absolute;
-    width: 140px;
-    height: 122px;
-    bottom: 24px;
-    right: 36%;
-    z-index: 0;
-    pointer-events: none;
+    padding: 56px 0 72px;
   }
 
   .hero-grid {
-    position: relative;
-    z-index: 2;
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    gap: 52px;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
     align-items: center;
   }
 
@@ -184,17 +133,23 @@
     text-align: left;
   }
 
+  .hero-tag {
+    background: var(--white);
+    margin-bottom: 24px;
+  }
+
   .hero-title {
-    font-size: clamp(2.85rem, 5.6vw, 4.75rem);
-    margin: 16px 0 18px;
-    line-height: 1.02;
+    font-size: clamp(2.9rem, 6.4vw, 5.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    margin-bottom: 26px;
   }
 
   .coral-highlight {
     display: inline-block;
     background: var(--coral);
     color: var(--ink);
-    padding: 4px 16px 10px;
+    padding: 2px 14px 8px;
     border: var(--border);
     border-radius: 16px;
     box-shadow: 5px 5px 0 var(--ink);
@@ -203,228 +158,208 @@
   }
 
   .hero-copy {
-    font-size: 1.08rem;
-    font-weight: 600;
-    max-width: 540px;
-    margin-bottom: 24px;
+    font-size: 1.18rem;
+    font-weight: 500;
+    max-width: 530px;
+    margin-bottom: 32px;
+    line-height: 1.5;
   }
 
   .hero-btns {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-bottom: 26px;
+    margin-bottom: 40px;
   }
 
   .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    max-width: 540px;
+    display: flex;
+    gap: 38px;
+    flex-wrap: wrap;
   }
 
-  .stat-box {
-    background: var(--white);
-    border: var(--border);
-    border-radius: 16px;
-    padding: 14px 14px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-
-  .stat-box strong {
+  .stat-col b {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 2.5rem;
     font-weight: 800;
-    line-height: 1.1;
+    letter-spacing: -0.04em;
+    line-height: 1;
     margin-bottom: 4px;
   }
 
-  .stat-box .mono-label {
-    font-size: 0.68rem;
+  .stat-col .mono-label {
+    font-size: 0.72rem;
   }
 
-  /* Right Column Floating Zone Stack */
-  .hero-right {
+  /* Staggered Right Stage with Pulsing Concentric Speaker Sun */
+  .hero-stage {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-top: 22px;
+    min-height: 510px;
   }
 
-  .sync-sticker {
+  .speaker-sun {
     position: absolute;
-    top: -46px;
-    right: -6px;
-    width: 108px;
-    height: 108px;
-    z-index: 5;
-    display: grid;
-    place-items: center;
+    right: -24px;
+    top: -12px;
+    width: 290px;
+    height: 290px;
+    z-index: 0;
   }
 
-  .sticker-spin {
-    width: 100%;
-    height: 100%;
-    animation: spinSticker 14s linear infinite;
+  .speaker-sun circle {
+    transform-origin: 150px 150px;
+    animation: sunPulse 2.4s ease-in-out infinite;
   }
 
-  .sticker-center {
+  .speaker-sun circle:nth-child(2) { animation-delay: 0.3s; }
+  .speaker-sun circle:nth-child(3) { animation-delay: 0.6s; }
+
+  @keyframes sunPulse {
+    50% { transform: scale(1.06); }
+  }
+
+  .zone-card {
     position: absolute;
-    font-size: 1.35rem;
-    font-weight: 800;
+    width: 78%;
+    border: var(--border);
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+    z-index: 2;
+    animation: stageFloat 3.6s ease-in-out infinite;
+    transition: box-shadow 0.2s ease;
   }
 
-  @keyframes spinSticker {
-    to { transform: rotate(360deg); }
+  .zone-card:hover {
+    box-shadow: 9px 9px 0 var(--ink);
   }
 
-  .zone-float {
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .z1 {
+    background: var(--blue);
+    color: var(--white);
+    left: 0;
+    top: 56px;
   }
 
-  .z-lobby {
+  .z1 h3 {
+    color: var(--white);
+  }
+
+  .z2 {
     background: var(--coral);
-    margin-right: 28px;
-    animation: floatCard 4.2s ease-in-out infinite;
+    color: var(--ink);
+    right: 0;
+    top: 204px;
+    animation-delay: -1.2s;
   }
 
-  .z-cafe {
+  .z3 {
     background: var(--mint);
-    margin-left: 28px;
-    animation: floatCard 4.8s ease-in-out infinite -1.5s;
+    color: var(--ink);
+    left: 6%;
+    top: 352px;
+    animation-delay: -2.4s;
   }
 
-  .z-studio {
-    background: var(--lilac);
-    margin-right: 16px;
-    animation: floatCard 4.5s ease-in-out infinite -2.8s;
+  @keyframes stageFloat {
+    50% { transform: translateY(-10px) rotate(-1deg); }
   }
 
-  @keyframes floatCard {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  .z-top {
+  .z-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
   }
 
-  .z-floor {
-    font-size: 0.7rem;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    border-radius: 8px;
-    padding: 2px 8px;
-    margin-bottom: 6px;
+  .zone-card h3 {
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
   }
 
-  .zone-float h3 {
-    font-size: 1.65rem;
+  .z-vol {
+    font-size: 0.78rem;
   }
 
-  /* Concentric Speaker Circles */
-  .speaker-rings {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--white);
-    border: var(--border);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+  .zone-card small {
+    display: block;
+    font-size: 0.72rem;
+    margin: 4px 0 12px;
+    opacity: 0.9;
   }
 
-  .speaker-rings > span {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--yellow);
-    border: 2.5px solid var(--ink);
-    display: grid;
-    place-items: center;
-  }
-
-  .speaker-rings > span > span {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
-
-  .z-mid {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--white);
-    border: var(--border);
-    border-radius: 14px;
-    padding: 10px 14px;
-  }
-
-  .z-track {
-    font-size: 0.74rem;
-    font-weight: 500;
-  }
-
-  .hero-eq {
+  .stage-eq {
     display: flex;
     align-items: flex-end;
     gap: 4px;
-    height: 26px;
+    height: 36px;
   }
 
-  .hero-eq i {
-    display: block;
-    width: 5px;
-    height: 100%;
-    background: var(--ink);
+  .stage-eq :global(i) {
+    flex: 1;
+    background: currentColor;
     border-radius: 3px;
-    transform-origin: bottom center;
-    animation: heroBounce 0.75s ease-in-out infinite alternate;
+    animation: stageBar var(--d, 0.9s) ease-in-out infinite alternate;
   }
 
-  .hero-eq i:nth-child(2n) { animation-delay: 0.16s; background: var(--blue); }
-  .hero-eq i:nth-child(3n) { animation-delay: 0.32s; background: var(--coral); }
-  .hero-eq.eq-alt i { animation-duration: 0.9s; }
-  .hero-eq.eq-slow i { animation-duration: 1.15s; }
-
-  @keyframes heroBounce {
-    from { transform: scaleY(0.22); }
-    to { transform: scaleY(1); }
+  .z1 .stage-eq {
+    color: var(--yellow);
   }
 
-  @media (max-width: 980px) {
+  @keyframes stageBar {
+    from { height: 16%; }
+    to { height: var(--h, 90%); }
+  }
+
+  .sync-stamp {
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+    width: 128px;
+    height: 128px;
+    z-index: 4;
+    display: block;
+    transition: transform 0.16s ease;
+  }
+
+  .sync-stamp:hover {
+    transform: scale(1.08);
+  }
+
+  .stamp-spin {
+    transform-origin: 70px 70px;
+    animation: spinStamp 14s linear infinite;
+  }
+
+  @keyframes spinStamp {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 960px) {
     .hero-grid {
       grid-template-columns: 1fr;
       gap: 44px;
     }
-    .z-lobby,
-    .z-cafe,
-    .z-studio {
-      margin: 0;
+    .hero-stage {
+      min-height: 490px;
     }
-    .geo-triangle {
-      display: none;
+    .speaker-sun {
+      width: 240px;
+      height: 240px;
+      right: -10px;
     }
   }
 
   @media (max-width: 560px) {
-    .hero-stats {
-      grid-template-columns: 1fr;
+    .hero-band {
+      padding: 40px 0 60px;
     }
-    .sync-sticker {
-      width: 90px;
-      height: 90px;
-      top: -20px;
-      right: 0;
+    .zone-card {
+      width: 88%;
+    }
+    .sync-stamp {
+      width: 102px;
+      height: 102px;
     }
   }
 </style>

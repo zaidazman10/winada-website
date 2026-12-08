@@ -2,84 +2,82 @@
 ---
 
 <section class="band pink-band" id="features">
-  <div class="pink-geo-circle" aria-hidden="true"></div>
-
   <div class="container">
     <div class="section-head">
-      <span class="badge">01 / SUPERPOWERS</span>
-      <h2 class="section-title">Everything your building’s sound needs.</h2>
+      <span class="badge">WHAT YOU GET</span>
+      <h2 class="section-title">One console. Every floor in tune.</h2>
       <p class="section-sub">
-        Zero clunky amplifiers. Zero monthly cloud tax. Five rock-solid features wrapped in one joyful browser console.
+        Five rock-solid audio superpowers wrapped in one joyful browser console — zero clunky amps, zero monthly cloud tax.
       </p>
     </div>
 
-    <!-- 5 Colorful Bento Cards of Different Sizes -->
+    <!-- 6-Column Asymmetric Bento Grid with Live Micro-Visuals -->
     <div class="bento-grid">
-      <!-- Card 1: Large Wide (2 cols) -->
-      <article class="neo-card neo-card-tilt bento-card c-yellow span-2">
-        <div class="bento-top">
-          <span class="bento-num mono-label">FEATURE 01</span>
-          <span class="bento-shape shape-circle"></span>
+      <!-- Card 1: Span 4 Electric Blue + Tall Animated Yellow EQ -->
+      <article class="neo-card neo-card-tilt bento-card c1">
+        <div>
+          <h3>Multi-zone sync</h3>
+          <p>
+            Play the same track across floors with sub-millisecond phase lock, or give every room its own soundtrack. Zero stairwell echo.
+          </p>
         </div>
-        <h3>One-Tap Mood Scenes &amp; Daypart Autopilot</h3>
-        <p>
-          Schedule Morning Focus, Lunch Buzz, and Evening Wind-Down once. WiNada shifts playlists,
-          volumes, and floor groupings automatically all day without staff touching a single dial.
-        </p>
-        <div class="mini-chips">
-          <span>08:00 MORNING</span>
-          <span>12:30 LUNCH BUZZ</span>
-          <span>18:00 GOLDEN HOUR</span>
-          <span>22:00 AUTO-OFF</span>
+        <div class="bento-eq" aria-hidden="true">
+          {[48, 86, 62, 95, 42, 78, 90, 54, 72, 96, 58, 84, 44, 88, 68, 92, 50, 76, 89, 60, 94, 46, 80, 66, 91, 52].map((h, i) => (
+            <i style={`--h:${h}%;--d:${(0.48 + (i % 7) * 0.11).toFixed(2)}s;`}></i>
+          ))}
         </div>
       </article>
 
-      <!-- Card 2: Tall / Square -->
-      <article class="neo-card neo-card-tilt bento-card c-mint">
-        <div class="bento-top">
-          <span class="bento-num mono-label">FEATURE 02</span>
-          <span class="bento-shape shape-square"></span>
+      <!-- Card 2: Span 2 Yellow + Mood Chips -->
+      <article class="neo-card neo-card-tilt bento-card c2">
+        <div>
+          <h3>One-tap mood scenes</h3>
+          <p>Switch the whole venue from calm morning focus to Friday buzz in one tap.</p>
         </div>
-        <h3>Auto-Ducking Announcements</h3>
-        <p>
-          Hit page from any phone or desk. Music dips smoothly to 15%, your voice or chime cuts through crystal clear, then the beat glides right back up.
-        </p>
+        <div class="chips">
+          <span>Focus</span>
+          <span>Jazz</span>
+          <span>Party</span>
+          <span>Chill</span>
+        </div>
       </article>
 
-      <!-- Card 3: Square -->
-      <article class="neo-card neo-card-tilt bento-card c-white">
-        <div class="bento-top">
-          <span class="bento-num mono-label">FEATURE 03</span>
-          <span class="bento-shape shape-half"></span>
+      <!-- Card 3: Span 2 Coral + Instant Auto-Ducking Visual Dip -->
+      <article class="neo-card neo-card-tilt bento-card c3">
+        <div>
+          <h3>Auto-ducking</h3>
+          <p>Announcements dip the music smoothly to 15%, then glide it right back up.</p>
         </div>
-        <h3>Zero-App Browser Control</h3>
-        <p>
-          Open on any wall iPad, laptop, or staff phone. Built-in PIN lock keeps guests out while managers tweak zones in one swipe.
-        </p>
+        <div class="duck-bars" aria-hidden="true">
+          <i style="height:90%"></i>
+          <i style="height:80%"></i>
+          <i style="height:86%"></i>
+          <i class="is-dim" style="height:28%"></i>
+          <i class="is-dim" style="height:28%"></i>
+          <i class="is-dim" style="height:28%"></i>
+          <i class="is-dim" style="height:28%"></i>
+          <i class="is-dim" style="height:28%"></i>
+          <i style="height:84%"></i>
+          <i style="height:92%"></i>
+        </div>
       </article>
 
-      <!-- Card 4: Square -->
-      <article class="neo-card neo-card-tilt bento-card c-lilac">
-        <div class="bento-top">
-          <span class="bento-num mono-label">FEATURE 04</span>
-          <span class="bento-shape shape-dot"></span>
+      <!-- Card 4: Span 2 Mint + Geometric Corner Circle -->
+      <article class="neo-card neo-card-tilt bento-card c4">
+        <div>
+          <h3>Zero-app control</h3>
+          <p>Open a browser link on any wall iPad, phone, or laptop. PIN-locked for staff, zero downloads.</p>
         </div>
-        <h3>Sub-Millisecond Multi-Zone Sync</h3>
-        <p>
-          Walk from the café up the stairs into the studio with zero echo. Every zone locks to a 0.2 ms master clock.
-        </p>
+        <div class="corner-circle" aria-hidden="true"></div>
       </article>
 
-      <!-- Card 5: Coral Wide Accent -->
-      <article class="neo-card neo-card-tilt bento-card c-coral">
-        <div class="bento-top">
-          <span class="bento-num mono-label">FEATURE 05</span>
-          <span class="bento-shape shape-bar"></span>
+      <!-- Card 5: Span 2 Lilac + Yellow Corner Circle -->
+      <article class="neo-card neo-card-tilt bento-card c5">
+        <div>
+          <h3>Daypart schedules</h3>
+          <p>Set scenes by day and time so your venue shifts mood automatically — even offline on local edge hardware.</p>
         </div>
-        <h3>Offline-First Local Edge Box</h3>
-        <p>
-          Silent ARM hardware right in your closet. Local lossless libraries &amp; schedules keep grooving 24/7 even if the internet drops.
-        </p>
+        <div class="corner-circle corner-yellow" aria-hidden="true"></div>
       </article>
     </div>
   </div>
@@ -90,144 +88,140 @@
     background: var(--pink);
   }
 
-  .pink-geo-circle {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: var(--yellow);
-    border: var(--border);
-    top: -70px;
-    right: 6%;
-    z-index: 0;
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-  }
-
   .bento-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
   }
 
   .bento-card {
+    position: relative;
+    overflow: hidden;
     padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-  }
-
-  .span-2 {
-    grid-column: span 2;
-  }
-
-  .c-yellow { background: var(--yellow); }
-  .c-mint { background: var(--mint); }
-  .c-white { background: var(--white); }
-  .c-lilac { background: var(--lilac); }
-  .c-coral { background: var(--coral); }
-
-  .bento-top {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-  }
-
-  .bento-num {
-    background: var(--white);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    padding: 4px 10px;
-    font-size: 0.72rem;
-  }
-
-  .bento-shape {
-    display: block;
-    border: var(--border);
-  }
-
-  .shape-circle {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--coral);
-  }
-
-  .shape-square {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--blue);
-    transform: rotate(12deg);
-  }
-
-  .shape-half {
-    width: 40px;
-    height: 20px;
-    border-radius: 40px 40px 0 0;
-    background: var(--yellow);
-  }
-
-  .shape-dot {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--mint);
-  }
-
-  .shape-bar {
-    width: 42px;
-    height: 18px;
-    border-radius: 9px;
-    background: var(--yellow);
+    min-height: 250px;
   }
 
   .bento-card h3 {
-    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+    font-size: 1.85rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
   }
 
   .bento-card p {
-    font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.55;
+    font-size: 1rem;
+    font-weight: 500;
+    max-width: 440px;
   }
 
-  .mini-chips {
-    margin-top: auto;
-    padding-top: 8px;
+  .c1 {
+    grid-column: span 4;
+    background: var(--blue);
+    color: var(--white);
+    min-height: 300px;
+  }
+
+  .c1 h3 {
+    color: var(--white);
+  }
+
+  .c2 {
+    grid-column: span 2;
+    background: var(--yellow);
+  }
+
+  .c3 {
+    grid-column: span 2;
+    background: var(--coral);
+  }
+
+  .c4 {
+    grid-column: span 2;
+    background: var(--mint);
+  }
+
+  .c5 {
+    grid-column: span 2;
+    background: var(--lilac);
+  }
+
+  .bento-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 92px;
+    margin-top: 24px;
+    color: var(--yellow);
+  }
+
+  .bento-eq :global(i) {
+    flex: 1;
+    background: currentColor;
+    border-radius: 4px;
+    animation: bentoBar var(--d, 0.9s) ease-in-out infinite alternate;
+  }
+
+  @keyframes bentoBar {
+    from { height: 15%; }
+    to { height: var(--h, 92%); }
+  }
+
+  .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 18px;
   }
 
-  .mini-chips span {
+  .chips span {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
     background: var(--white);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    padding: 5px 10px;
-    box-shadow: 2px 2px 0 var(--ink);
+    color: var(--ink);
+  }
+
+  .duck-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 74px;
+    margin-top: 20px;
+  }
+
+  .duck-bars i {
+    flex: 1;
+    background: var(--ink);
+    border-radius: 4px;
+  }
+
+  .duck-bars i.is-dim {
+    opacity: 0.25;
+  }
+
+  .corner-circle {
+    position: absolute;
+    right: -28px;
+    bottom: -28px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: var(--border);
+    background: var(--cream);
+  }
+
+  .corner-yellow {
+    background: var(--yellow);
   }
 
   @media (max-width: 960px) {
-    .bento-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .span-2 {
-      grid-column: span 2;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .bento-grid {
-      grid-template-columns: 1fr;
-    }
-    .span-2 {
-      grid-column: span 1;
+    .bento-grid > * {
+      grid-column: span 6 !important;
     }
   }
 </style>
