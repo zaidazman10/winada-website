@@ -1,0 +1,233 @@
+---
+---
+
+<section class="band pink-band" id="features">
+  <div class="pink-geo-circle" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-head">
+      <span class="badge">01 / SUPERPOWERS</span>
+      <h2 class="section-title">Everything your building’s sound needs.</h2>
+      <p class="section-sub">
+        Zero clunky amplifiers. Zero monthly cloud tax. Five rock-solid features wrapped in one joyful browser console.
+      </p>
+    </div>
+
+    <!-- 5 Colorful Bento Cards of Different Sizes -->
+    <div class="bento-grid">
+      <!-- Card 1: Large Wide (2 cols) -->
+      <article class="neo-card neo-card-tilt bento-card c-yellow span-2">
+        <div class="bento-top">
+          <span class="bento-num mono-label">FEATURE 01</span>
+          <span class="bento-shape shape-circle"></span>
+        </div>
+        <h3>One-Tap Mood Scenes &amp; Daypart Autopilot</h3>
+        <p>
+          Schedule Morning Focus, Lunch Buzz, and Evening Wind-Down once. WiNada shifts playlists,
+          volumes, and floor groupings automatically all day without staff touching a single dial.
+        </p>
+        <div class="mini-chips">
+          <span>08:00 MORNING</span>
+          <span>12:30 LUNCH BUZZ</span>
+          <span>18:00 GOLDEN HOUR</span>
+          <span>22:00 AUTO-OFF</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Tall / Square -->
+      <article class="neo-card neo-card-tilt bento-card c-mint">
+        <div class="bento-top">
+          <span class="bento-num mono-label">FEATURE 02</span>
+          <span class="bento-shape shape-square"></span>
+        </div>
+        <h3>Auto-Ducking Announcements</h3>
+        <p>
+          Hit page from any phone or desk. Music dips smoothly to 15%, your voice or chime cuts through crystal clear, then the beat glides right back up.
+        </p>
+      </article>
+
+      <!-- Card 3: Square -->
+      <article class="neo-card neo-card-tilt bento-card c-white">
+        <div class="bento-top">
+          <span class="bento-num mono-label">FEATURE 03</span>
+          <span class="bento-shape shape-half"></span>
+        </div>
+        <h3>Zero-App Browser Control</h3>
+        <p>
+          Open on any wall iPad, laptop, or staff phone. Built-in PIN lock keeps guests out while managers tweak zones in one swipe.
+        </p>
+      </article>
+
+      <!-- Card 4: Square -->
+      <article class="neo-card neo-card-tilt bento-card c-lilac">
+        <div class="bento-top">
+          <span class="bento-num mono-label">FEATURE 04</span>
+          <span class="bento-shape shape-dot"></span>
+        </div>
+        <h3>Sub-Millisecond Multi-Zone Sync</h3>
+        <p>
+          Walk from the café up the stairs into the studio with zero echo. Every zone locks to a 0.2 ms master clock.
+        </p>
+      </article>
+
+      <!-- Card 5: Coral Wide Accent -->
+      <article class="neo-card neo-card-tilt bento-card c-coral">
+        <div class="bento-top">
+          <span class="bento-num mono-label">FEATURE 05</span>
+          <span class="bento-shape shape-bar"></span>
+        </div>
+        <h3>Offline-First Local Edge Box</h3>
+        <p>
+          Silent ARM hardware right in your closet. Local lossless libraries &amp; schedules keep grooving 24/7 even if the internet drops.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pink-band {
+    background: var(--pink);
+  }
+
+  .pink-geo-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: var(--border);
+    top: -70px;
+    right: 6%;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .bento-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .span-2 {
+    grid-column: span 2;
+  }
+
+  .c-yellow { background: var(--yellow); }
+  .c-mint { background: var(--mint); }
+  .c-white { background: var(--white); }
+  .c-lilac { background: var(--lilac); }
+  .c-coral { background: var(--coral); }
+
+  .bento-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bento-num {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  .bento-shape {
+    display: block;
+    border: var(--border);
+  }
+
+  .shape-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  .shape-square {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--blue);
+    transform: rotate(12deg);
+  }
+
+  .shape-half {
+    width: 40px;
+    height: 20px;
+    border-radius: 40px 40px 0 0;
+    background: var(--yellow);
+  }
+
+  .shape-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  .shape-bar {
+    width: 42px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--yellow);
+  }
+
+  .bento-card h3 {
+    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  }
+
+  .bento-card p {
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .mini-chips {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mini-chips span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 5px 10px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  @media (max-width: 960px) {
+    .bento-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .span-2 {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+    .span-2 {
+      grid-column: span 1;
+    }
+  }
+</style>

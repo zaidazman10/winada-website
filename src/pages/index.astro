@@ -1,37 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BrandHeader from '../components/BrandHeader.astro';
-import Hero from '../components/Hero.astro';
-import PagingOverride from '../components/Infographics/PagingOverride.astro';
-import ZoneRouting from '../components/Infographics/ZoneRouting.astro';
-import SmartControl from '../components/Infographics/SmartControl.astro';
-import PremiumFeatures from '../components/PremiumFeatures.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import NeoHero from '../components/NeoHero.astro';
+import Marquee from '../components/Marquee.astro';
+import FeaturesBento from '../components/FeaturesBento.astro';
+import MoodSynth from '../components/MoodSynth.astro';
+import UseCases from '../components/UseCases.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaFooter from '../components/CtaFooter.astro';
 ---
 
 <Layout>
-  <BrandHeader />
+  <Navbar />
   <main>
-    <Hero />
-    
-    <section id="concept" class="section container">
-      <div class="text-center" style="margin-bottom: 60px;">
-        <h2 style="font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 16px;">How It Works</h2>
-        <p style="font-size: 1.25rem; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
-          A complete, intelligent audio solution for your entire space.
-        </p>
-      </div>
-
-      <div class="infographics-container">
-        <PagingOverride />
-        <ZoneRouting />
-        <SmartControl />
-      </div>
-    </section>
-
-    <PremiumFeatures />
-    <Contact />
+    <NeoHero />
+    <Marquee />
+    <FeaturesBento />
+    <MoodSynth />
+    <UseCases />
+    <HowItWorks />
+    <FaqAccordion />
+    <CtaFooter />
   </main>
-  <Footer />
 </Layout>

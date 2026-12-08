@@ -1,0 +1,67 @@
+---
+const items = [
+  'MOOD SCENES',
+  'AUTO-DUCKING',
+  'MULTI-ZONE SYNC',
+  'BROWSER CONTROL',
+  'ZERO CLOUD LOCK-IN',
+  'LOCAL EDGE HARDWARE',
+];
+---
+
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {items.map((text) => (
+          <>
+            <span class="marquee-item">{text}</span>
+            <span class="marquee-star">★</span>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee-band {
+    width: 100%;
+    background: var(--ink);
+    color: var(--yellow);
+    border-bottom: var(--border);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scrollMarquee 22s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .marquee-star {
+    color: var(--mint);
+    font-size: 1.1rem;
+  }
+
+  @keyframes scrollMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>

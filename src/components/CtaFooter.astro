@@ -1,0 +1,299 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<!-- Big Blue CTA Section -->
+<section class="band cta-band" id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-geo-circle" aria-hidden="true"></div>
+      <div class="cta-left">
+        <span class="badge badge-mint">READY TO SOUND AMAZING?</span>
+        <h2>Let’s wire up your space.</h2>
+        <p>
+          Tell us how many floors or rooms you want to bring alive — we’ll send a custom WiNada hardware layout and live demo link.
+        </p>
+      </div>
+
+      <form class="cta-form" id="neo-quote-form">
+        <input type="text" name="name" required placeholder="Your Name" aria-label="Your Name" />
+        <input type="email" name="email" required placeholder="Work Email" aria-label="Work Email" />
+        <input type="text" name="venue" placeholder="Space & Zones (e.g. 3-floor café in KL)" aria-label="Space and Zones" />
+        <button type="submit" class="neo-btn neo-btn-yellow cta-submit">
+          Send My Setup Plan →
+        </button>
+        <div class="cta-ok" id="cta-ok" hidden>
+          ✓ Locked in! We’ll reach out with your custom WiNada setup soon.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Black Footer with EXACT Preserved v14 Logo -->
+<footer class="neo-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href={base} class="footer-brand" aria-label="WiNada Home">
+          <div class="brand-logo">
+            <svg class="logo-wave-v14" width="32" height="32" viewBox="0 0 40 40">
+              <defs>
+                <mask id="circle-cut-v14-footer">
+                  <rect width="40" height="40" fill="white" />
+                  <path
+                    d="M -2 20 L 4 20 L 10 8 L 15 30 L 20 16 L 25 30 L 30 8 L 36 20 L 42 20"
+                    fill="none"
+                    stroke="black"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </mask>
+              </defs>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" mask="url(#circle-cut-v14-footer)" />
+              <path
+                d="M 0 20 L 4 20 L 10 8 L 15 30 L 20 16 L 25 30 L 30 8 L 36 20 L 40 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="logo-text">iNada</span>
+          </div>
+        </a>
+        <p class="footer-copy">
+          Multi-zone audio operating system for vibrant coworking hubs, cafés, boutiques, and studios.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#mood-picker">Live Synth</a>
+        <a href="#use-cases">Spaces</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom mono-label">
+      <span>© {new Date().getFullYear()} WINADA AUDIO SYSTEMS</span>
+      <span>BUILT FOR SUB-MILLISECOND SYNC</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('neo-quote-form');
+    const ok = document.getElementById('cta-ok');
+    if (!form || !ok) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ok.removeAttribute('hidden');
+      form.reset();
+      window.winadaSfx?.blip(780);
+    });
+  })();
+</script>
+
+<style>
+  .cta-band {
+    background: var(--yellow);
+    padding: 88px 0;
+  }
+
+  .cta-box {
+    position: relative;
+    background: var(--blue);
+    color: var(--white);
+    border: var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 8px 8px 0 var(--ink);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .cta-geo-circle {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: var(--coral);
+    border: var(--border);
+    bottom: -85px;
+    left: -55px;
+    z-index: 0;
+  }
+
+  .cta-left,
+  .cta-form {
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge-mint {
+    background: var(--mint);
+    margin-bottom: 18px;
+  }
+
+  .cta-left h2 {
+    color: var(--white);
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+    margin-bottom: 14px;
+  }
+
+  .cta-left p {
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: #e6e9ff;
+    max-width: 460px;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--white);
+    border: var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .cta-form input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: var(--border);
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.96rem;
+    outline: none;
+  }
+
+  .cta-form input::placeholder {
+    color: #3a3a3a;
+  }
+
+  .cta-form input:focus {
+    background: var(--white);
+  }
+
+  .cta-submit {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .cta-ok {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: var(--border);
+    background: var(--mint);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .cta-ok[hidden] {
+    display: none;
+  }
+
+  /* Black Footer */
+  .neo-footer {
+    background: var(--ink);
+    color: var(--white);
+    padding: 56px 0 36px;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid #2c2c2c;
+  }
+
+  .footer-brand {
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+  }
+
+  .logo-wave-v14 {
+    margin-right: 0px;
+    display: block;
+  }
+
+  .logo-text {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+  }
+
+  .footer-copy {
+    max-width: 380px;
+    color: #c8c8c8;
+    font-size: 0.92rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid #3a3a3a;
+    color: var(--yellow);
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .footer-links a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--yellow);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    color: #9e9e9e;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .cta-box {
+      grid-template-columns: 1fr;
+      padding: 28px;
+    }
+  }
+</style>

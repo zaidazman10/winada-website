@@ -1,13 +1,19 @@
 ---
+import '../styles/neo.css';
+
 interface Props {
   title?: string;
   description?: string;
 }
 
 const {
-  title = "Winada | Premium Audio Controller",
-  description = "The central hub for your music. Seamlessly control inputs, volumes, and zones across your entire space."
+  title = 'WiNada — Sound That Makes Every Room Come Alive',
+  description = 'Multi-zone audio operating system for coworking hubs, cafés, boutiques, and studios. One-tap mood scenes, auto-ducking announcements, and zero-app browser control.',
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!doctype html>
@@ -16,446 +22,69 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FFE500" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Using Inter to mimic San Francisco -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <!-- Three.js for 3D Background -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
-  <body class="bg-black text-white selection:bg-cyan-500 selection:text-black">
-    <!-- WebGL Background -->
-    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full -z-20"></canvas>
-    
-    <!-- Protective Soft Overlay (No harsh black vignette) -->
-    <div class="fixed inset-0 w-full h-full bg-black/30 pointer-events-none -z-10"></div>
-    
-    <div class="relative z-10 w-full min-h-screen">
-      <slot />
-    </div>
+  <body>
+    <slot />
 
     <script is:inline>
-      window.addEventListener('DOMContentLoaded', () => {
-        if (typeof THREE === 'undefined') return;
+      // Global Neo-Brutalist Click Ring + Tactile UI Click SFX
+      (() => {
+        const ringColors = ['#FF4D3D', '#2B3FFF', '#00E5A0', '#C39BFF', '#FF8AD8', '#FFE500'];
+        let ringIndex = 0;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const canvas = document.getElementById('webgl-canvas');
-        if (!canvas) return;
-
-        const isMobile = window.innerWidth < 768;
-        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        const pixelRatio = isMobile ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
-        renderer.setPixelRatio(pixelRatio);
-
-        const scene = new THREE.Scene();
-        // Orthographic camera for full screen 2D shader rendering
-        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-        const geometry = new THREE.PlaneGeometry(2, 2);
-
-        const fragmentShader = `
-          uniform float uTime;
-          uniform vec2 uResolution;
-
-          float random(in vec2 st) {
-              return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
-          }
-
-          float noise(in vec2 st) {
-              vec2 i = floor(st);
-              vec2 f = fract(st);
-              float a = random(i);
-              float b = random(i + vec2(1.0, 0.0));
-              float c = random(i + vec2(0.0, 1.0));
-              float d = random(i + vec2(1.0, 1.0));
-              vec2 u = f * f * (3.0 - 2.0 * f);
-              return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
-          }
-
-          // High-quality fBM for complex mist detail (5 octaves)
-          float fbm(in vec2 st) {
-              float value = 0.0;
-              float amplitude = 0.5;
-              vec2 shift = vec2(100.0);
-              mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
-              for (int i = 0; i < 5; ++i) {
-                  value += amplitude * noise(st);
-                  st = rot * st * 2.0 + shift;
-                  amplitude *= 0.5;
-              }
-              return value;
-          }
-
-          void main() {
-              vec2 st = gl_FragCoord.xy / uResolution.xy;
-              st.x *= uResolution.x / uResolution.y;
-
-              vec3 color = vec3(0.0);
-
-              vec2 q = vec2(0.);
-              q.x = fbm( st + 0.00 * uTime);
-              q.y = fbm( st + vec2(1.0));
-
-              vec2 r = vec2(0.);
-              r.x = fbm( st + 1.0 * q + vec2(1.7,9.2) + 0.15 * uTime );
-              r.y = fbm( st + 1.0 * q + vec2(8.3,2.8) + 0.126 * uTime );
-
-              float f = fbm(st + r);
-
-              // Elegant Aurora Palette: Soft Dark Blue, Vibrant Teal, and Soft Purple (Not pitch black!)
-              color = mix(vec3(0.05, 0.1, 0.25), vec3(0.1, 0.2, 0.4), clamp((f*f)*4.0, 0.0, 1.0));
-              color = mix(color, vec3(0.0, 0.8, 0.8), clamp(length(q), 0.0, 1.0)); // Teal
-              color = mix(color, vec3(0.6, 0.2, 0.8), clamp(length(r.x), 0.0, 1.0)); // Soft Purple
-
-              gl_FragColor = vec4((f*f*f + 0.6*f*f + 0.5*f) * color, 1.0);
-          }
-        `;
-
-        const material = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            uResolution: { value: new THREE.Vector2(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio) }
+        // Global SFX state shared with Navbar SFX ON badge
+        let sfxCtx = null;
+        window.winadaSfx = {
+          enabled: true,
+          toggle() {
+            this.enabled = !this.enabled;
+            if (this.enabled) this.blip(680);
+            window.dispatchEvent(new CustomEvent('winada-sfx-toggle', { detail: { enabled: this.enabled } }));
+            return this.enabled;
           },
-          vertexShader: `
-            void main() {
-              gl_Position = vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: fragmentShader,
-          transparent: true,
-          depthWrite: false
+          blip(freq = 520) {
+            if (!this.enabled) return;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!sfxCtx) sfxCtx = new AC();
+            if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+            const now = sfxCtx.currentTime;
+            const osc = sfxCtx.createOscillator();
+            const gain = sfxCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain);
+            gain.connect(sfxCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          },
+        };
+
+        document.addEventListener('pointerdown', (e) => {
+          if (reduced) return;
+          const ring = document.createElement('span');
+          ring.className = 'click-ring';
+          ring.style.left = `${e.clientX}px`;
+          ring.style.top = `${e.clientY}px`;
+          ring.style.setProperty('--ring-color', ringColors[ringIndex % ringColors.length]);
+          ringIndex++;
+          document.body.appendChild(ring);
+          setTimeout(() => ring.remove(), 660);
         });
-
-        const mesh = new THREE.Mesh(geometry, material);
-        scene.add(mesh);
-
-        // --- 3D Particle System ---
-        const particleScene = new THREE.Scene();
-        const particleCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        particleCamera.position.z = 100;
-
-        // Create soft circle texture for particles to prevent blocky/unrendered look
-        const canvasTexture = document.createElement('canvas');
-        canvasTexture.width = 32;
-        canvasTexture.height = 32;
-        const ctx = canvasTexture.getContext('2d');
-        const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-        gradient.addColorStop(0, 'rgba(0, 242, 254, 1)');
-        gradient.addColorStop(1, 'rgba(0, 242, 254, 0)');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, 32, 32);
-        const circleTexture = new THREE.CanvasTexture(canvasTexture);
-
-        // --- Sleek 3D Equalizer Ring (Audio Reactive UI) ---
-        const outerBarCount = isMobile ? 120 : 200;
-        const innerBarCount = isMobile ? 70 : 120;
-        
-        // Base geometry: Extremely thin cylinders for a precision-milled hardware look
-        const barGeometry = new THREE.CylinderGeometry(0.6, 0.6, 1, 8);
-        barGeometry.translate(0, 0.5, 0); // Scale upwards from base
-        
-        // Soft glowing glass material
-        const barMaterial = new THREE.MeshBasicMaterial({
-            color: 0xffffff,
-            transparent: true,
-            opacity: 0.5, // Much softer opacity so rings blend beautifully
-            blending: THREE.AdditiveBlending,
-            depthWrite: false
-        });
-        
-        const outerRing = new THREE.InstancedMesh(barGeometry, barMaterial, outerBarCount);
-        const innerRing = new THREE.InstancedMesh(barGeometry, barMaterial, innerBarCount);
-        const dummy = new THREE.Object3D();
-        const color = new THREE.Color();
-        
-        // Setup Outer Ring
-        for (let i = 0; i < outerBarCount; i++) {
-            const angle = (i / outerBarCount) * Math.PI * 2;
-            const mixRatio = Math.sin(angle) * 0.5 + 0.5;
-            color.lerpColors(new THREE.Color(0x00f2fe), new THREE.Color(0xff0844), mixRatio);
-            outerRing.setColorAt(i, color);
-        }
-        
-        // Setup Inner Ring (slightly different color phase)
-        for (let i = 0; i < innerBarCount; i++) {
-            const angle = (i / innerBarCount) * Math.PI * 2;
-            const mixRatio = Math.cos(angle) * 0.5 + 0.5;
-            color.lerpColors(new THREE.Color(0x00f2fe), new THREE.Color(0xff0844), mixRatio);
-            innerRing.setColorAt(i, color);
-        }
-        
-        // Tilt the rings for a dynamic 3D perspective
-        outerRing.rotation.x = 0.3;
-        outerRing.position.y = -30;
-        innerRing.rotation.x = 0.3;
-        innerRing.position.y = -30;
-        
-        particleScene.add(outerRing);
-        particleScene.add(innerRing);
-
-        // Mouse Parallax Interaction
-        let mouseX = 0;
-        let mouseY = 0;
-        window.addEventListener('mousemove', (event) => {
-          mouseX = (event.clientX - window.innerWidth / 2) * 0.05;
-          mouseY = (event.clientY - window.innerHeight / 2) * 0.05;
-        });
-
-        const clock = new THREE.Clock();
-
-        function animate() {
-          requestAnimationFrame(animate);
-          const time = clock.getElapsedTime();
-          material.uniforms.uTime.value = time;
-          
-          // --- EQ Dual-Ring Simulation Update ---
-          const outerRadius = isMobile ? 120 : 180;
-          const innerRadius = isMobile ? 90 : 140;
-          const beat = Math.sin(time * 3.0) * 0.5 + 0.5; // Global smooth pulsing beat
-          
-          // Update Outer Ring
-          for (let i = 0; i < outerBarCount; i++) {
-              const angle = (i / outerBarCount) * Math.PI * 2;
-              
-              // Smooth, liquid-like frequency math
-              const wave1 = Math.sin(angle * 10.0 + time * 6.0) * 0.5 + 0.5;
-              const wave2 = Math.cos(angle * 5.0 - time * 3.0) * 0.5 + 0.5;
-              const height = 4.0 + (wave1 * 25.0) + (wave2 * 15.0) + (beat * 10.0);
-              
-              dummy.position.set(Math.cos(angle) * outerRadius, 0, Math.sin(angle) * outerRadius);
-              dummy.rotation.y = -angle;
-              dummy.scale.set(1, height, 1);
-              dummy.updateMatrix();
-              outerRing.setMatrixAt(i, dummy.matrix);
-          }
-          outerRing.instanceMatrix.needsUpdate = true;
-          
-          // Update Inner Ring (creates depth with offset phase)
-          for (let i = 0; i < innerBarCount; i++) {
-              const angle = (i / innerBarCount) * Math.PI * 2;
-              
-              const wave1 = Math.cos(angle * 8.0 - time * 5.0) * 0.5 + 0.5;
-              const wave2 = Math.sin(angle * 4.0 + time * 4.0) * 0.5 + 0.5;
-              const height = 2.0 + (wave1 * 15.0) + (wave2 * 10.0) + (beat * 5.0);
-              
-              dummy.position.set(Math.cos(angle) * innerRadius, 0, Math.sin(angle) * innerRadius);
-              dummy.rotation.y = -angle;
-              dummy.scale.set(1, height, 1);
-              dummy.updateMatrix();
-              innerRing.setMatrixAt(i, dummy.matrix);
-          }
-          innerRing.instanceMatrix.needsUpdate = true;
-          
-          // Elegant counter-rotation
-          outerRing.rotation.y -= 0.002;
-          innerRing.rotation.y += 0.0015;
-          // ---------------------------------------
-
-          renderer.autoClear = true;
-          renderer.render(scene, camera);
-
-          renderer.clearDepth();
-
-          renderer.autoClear = false;
-          
-          particleCamera.position.x += (mouseX - particleCamera.position.x) * 0.05;
-          particleCamera.position.y += (-mouseY - particleCamera.position.y) * 0.05;
-          particleCamera.lookAt(particleScene.position);
-          
-          renderer.render(particleScene, particleCamera);
-        }
-
-        animate();
-
-        window.addEventListener('resize', () => {
-          const mobile = window.innerWidth < 768;
-          const pr = mobile ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
-          renderer.setPixelRatio(pr);
-          renderer.setSize(window.innerWidth, window.innerHeight);
-          material.uniforms.uResolution.value.set(window.innerWidth * pr, window.innerHeight * pr);
-          
-          particleCamera.aspect = window.innerWidth / window.innerHeight;
-          particleCamera.updateProjectionMatrix();
-        });
-      });
+      })();
     </script>
   </body>
 </html>
-
-<style is:global>
-  /* ===== Futuristic Dark Aurora Design System ===== */
-  *,
-  *::before,
-  *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  :root {
-    /* Dark Mode Palette */
-    --color-bg-base: #000000;
-    --color-bg-alt: rgba(255, 255, 255, 0.03);
-    --color-surface: rgba(255, 255, 255, 0.05);
-    
-    /* Text */
-    --color-text-primary: #ffffff;
-    --color-text-secondary: #a1a1a6;
-    --color-text-tertiary: #6e6e73;
-    
-    /* Accents */
-    --color-accent-blue: #00f2fe;
-    --color-accent-blue-hover: #4facfe;
-
-    /* Borders */
-    --color-border: rgba(255, 255, 255, 0.1);
-
-    /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-
-    /* Layout */
-    --container-max-width: 980px;
-    --section-padding: clamp(80px, 12vw, 160px);
-    
-    /* Animations */
-    --transition-snappy: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-bg-base);
-    color: var(--color-text-primary);
-  }
-
-  body {
-    font-family: var(--font-primary);
-    font-size: 17px;
-    line-height: 1.47059;
-    font-weight: 400;
-    letter-spacing: -0.022em;
-    overflow-x: hidden;
-    position: relative;
-    min-height: 100vh;
-  }
-
-  /* WebGL Background System */
-  #webgl-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    background: #000000;
-    pointer-events: none;
-  }
-
-  .app-wrapper {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .container {
-    width: 100%;
-    max-width: var(--container-max-width);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  .section {
-    padding: var(--section-padding) 0;
-  }
-
-  /* Typography */
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
-    color: var(--color-text-primary);
-    letter-spacing: -0.015em;
-  }
-
-  /* Glassmorphic Hardware Style Cards */
-  .hardware-panel {
-    background: rgba(20, 20, 25, 0.4);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  /* Buttons */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-accent-blue);
-    color: #ffffff;
-    padding: 12px 24px;
-    font-size: 17px;
-    font-weight: 400;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: all var(--transition-snappy);
-    border: none;
-  }
-
-  .btn-primary:hover {
-    background: var(--color-accent-blue-hover);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.05);
-    color: var(--color-text-primary);
-    padding: 12px 24px;
-    font-size: 17px;
-    font-weight: 400;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: all var(--transition-snappy);
-    border: none;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(0,0,0,0.08);
-  }
-
-  /* Animations */
-  .fade-in-up {
-    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  @keyframes fadeInUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-base);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 5px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
-  }
-</style>

@@ -1,0 +1,309 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<header class="neo-nav">
+  <div class="container nav-inner">
+    <!-- PRESERVED EXACT BRAND LOGO (v14 EKG Pulse Wave W + iNada, zero compromise) -->
+    <a href={base} class="brand-chip" aria-label="WiNada Home">
+      <div class="brand-logo">
+        <svg id="wave-v14" class="logo-wave-v14" width="32" height="32" viewBox="0 0 40 40">
+          <defs>
+            <mask id="circle-cut-v14">
+              <rect width="40" height="40" fill="white" />
+              <!-- Cut out the sharp pulse line with a thick stroke -->
+              <path
+                d="M -2 20 L 4 20 L 10 8 L 15 30 L 20 16 L 25 30 L 30 8 L 36 20 L 42 20"
+                fill="none"
+                stroke="black"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </mask>
+          </defs>
+
+          <!-- Thin white circle, masked to break around the pulse -->
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" mask="url(#circle-cut-v14)" />
+
+          <!-- Electronic EKG Pulse Wave forming a 'W' -->
+          <path
+            d="M 0 20 L 4 20 L 10 8 L 15 30 L 20 16 L 25 30 L 30 8 L 36 20 L 40 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="logo-text">iNada</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#mood-picker">Live Synth</a>
+      <a href="#use-cases">Spaces</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="sfx-badge-btn" class="sfx-badge" aria-label="Toggle UI sound effects">
+        <span class="sfx-dot" aria-hidden="true"></span>
+        <span id="sfx-badge-text">SFX ON</span>
+      </button>
+
+      <a href="#cta" class="neo-btn neo-btn-coral nav-cta">Build Yours</a>
+
+      <button type="button" id="nav-mobile-btn" class="mobile-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="nav-mobile-drawer" class="mobile-drawer" hidden>
+    <div class="container drawer-stack">
+      <a href="#features">Features</a>
+      <a href="#mood-picker">Live Synth</a>
+      <a href="#use-cases">Spaces</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cta" class="neo-btn neo-btn-coral">Build Yours</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const sfxBtn = document.getElementById('sfx-badge-btn');
+    const sfxText = document.getElementById('sfx-badge-text');
+    const mobileBtn = document.getElementById('nav-mobile-btn');
+    const drawer = document.getElementById('nav-mobile-drawer');
+
+    if (sfxBtn && sfxText) {
+      sfxBtn.addEventListener('click', () => {
+        const on = window.winadaSfx?.toggle();
+        sfxText.textContent = on ? 'SFX ON' : 'SFX OFF';
+        sfxBtn.classList.toggle('is-off', !on);
+      });
+    }
+
+    if (mobileBtn && drawer) {
+      mobileBtn.addEventListener('click', () => {
+        const hidden = drawer.hasAttribute('hidden');
+        if (hidden) {
+          drawer.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      drawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          drawer.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  })();
+</script>
+
+<style>
+  .neo-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: var(--yellow);
+    border-bottom: var(--border);
+  }
+
+  .nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Solid ink pill-free frame preserving exact white v14 logo verbatim */
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px 6px 10px;
+    border-radius: 14px;
+    border: var(--border);
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 3px 3px 0 var(--coral);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .brand-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--blue);
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+  }
+
+  .logo-wave-v14 {
+    margin-right: 0px;
+    display: block;
+  }
+
+  .logo-text {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .nav-links a:hover {
+    background: var(--white);
+    border-color: var(--ink);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sfx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 14px;
+    border: var(--border);
+    background: var(--mint);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  }
+
+  .sfx-badge:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .sfx-badge.is-off {
+    background: var(--white);
+  }
+
+  .sfx-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .sfx-badge.is-off .sfx-dot {
+    background: var(--coral);
+  }
+
+  .nav-cta {
+    padding: 10px 18px;
+    font-size: 0.92rem;
+  }
+
+  .mobile-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: var(--border);
+    background: var(--white);
+    box-shadow: 3px 3px 0 var(--ink);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .mobile-btn span {
+    width: 18px;
+    height: 2.5px;
+    background: var(--ink);
+  }
+
+  .mobile-drawer {
+    background: var(--white);
+    border-top: var(--border);
+    padding: 20px 0 24px;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .drawer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drawer-stack a:not(.neo-btn) {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.96rem;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  @media (max-width: 960px) {
+    .nav-links {
+      display: none;
+    }
+    .mobile-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .sfx-badge {
+      display: none;
+    }
+    .nav-cta {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+    }
+  }
+</style>
