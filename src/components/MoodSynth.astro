@@ -4,10 +4,11 @@
 <section class="band black-band" id="mood-picker">
   <div class="container">
     <div class="section-head">
-      <span class="badge badge-yellow">TRY IT LIVE</span>
-      <h2 class="section-title title-light">Pick a mood. Hear the room change.</h2>
+      <span class="badge badge-yellow">TRY IT LIVE · REAL AUDIO + MIC</span>
+      <h2 class="section-title title-light">Pick a mood. Or speak to it.</h2>
       <p class="section-sub sub-light">
-        Synthesized live with Web Audio — zero external files. Click any mood to hear the loop, dial the volume, or fire an auto-ducking chime right over the beat.
+        Synthesized live with Web Audio + real FFT analysis. Play a scene, flip to the 3D Sound Globe
+        to fire click shockwaves, or tap <strong>Speak to Page</strong> to duck the live music with your own voice.
       </p>
     </div>
 
@@ -33,39 +34,62 @@
       </div>
 
       <!-- Right: Dynamic Color-Shifting Live Preview Console -->
-      <div class="preview-card is-paused" id="synth-preview" data-active-scene="morning">
-        <div>
-          <h3 id="np-title">Morning Focus</h3>
-          <div class="meta-chips" id="np-meta">
-            <span>LOBBY</span>
-            <span>72 BPM</span>
-            <span>LOW VOLUME</span>
+      <div class="preview-card is-paused" id="synth-preview" data-active-scene="morning" data-view="eq">
+        <div class="preview-header">
+          <div>
+            <h3 id="np-title">Morning Focus</h3>
+            <div class="meta-chips" id="np-meta">
+              <span>LOBBY</span>
+              <span>72 BPM</span>
+              <span>SOFT SINE PAD</span>
+            </div>
+          </div>
+
+          <!-- EQ Bars / 3D Sound Globe Switcher -->
+          <div class="view-switch" role="group" aria-label="Visualizer mode">
+            <button type="button" class="view-tab is-active" data-set-view="eq">EQ Bars</button>
+            <button type="button" class="view-tab" data-set-view="globe">3D Globe</button>
           </div>
         </div>
 
-        <!-- 22-Bar Live Equalizer (Animates ONLY while audio plays) -->
-        <div class="synth-eq" id="synth-eq" aria-hidden="true">
-          {Array.from({ length: 22 }).map(() => (
-            <i class="eq-bar"></i>
-          ))}
+        <!-- Visualizer Stage: Either 22-Bar Real-FFT EQ OR Interactive 3D Dot Globe -->
+        <div class="viz-wrapper">
+          <div class="synth-eq" id="synth-eq" aria-hidden="true">
+            {Array.from({ length: 22 }).map(() => (
+              <i class="eq-bar"></i>
+            ))}
+          </div>
+
+          <div class="globe-stage" id="globe-stage" hidden>
+            <canvas id="globe-canvas" width="600" height="240" aria-label="Interactive 3D sound globe"></canvas>
+            <span class="globe-hint mono-label">MOVE TO ROTATE · CLICK TO SEND A SHOCKWAVE</span>
+          </div>
         </div>
 
-        <!-- Play/Stop + Volume + Auto-Duck Chime + NOW PLAYING -->
+        <!-- Status / Mic Message Line -->
+        <div class="status-row">
+          <span class="np-pill" id="np-status">PICK A SCENE TO HEAR IT</span>
+          <span class="mic-msg mono-label" id="mic-msg" aria-live="polite"></span>
+        </div>
+
+        <!-- Play/Stop + Speak to Page + Auto-Duck Chime + Volume -->
         <div class="ctl-row">
           <button type="button" id="synth-play-btn" class="neo-btn neo-btn-white ctl-btn">
             <span id="synth-play-label">▶ Play sound</span>
           </button>
 
+          <button type="button" id="mic-btn" class="neo-btn neo-btn-coral ctl-btn">
+            <span id="mic-btn-label">🎤 Speak to Page</span>
+          </button>
+
           <button type="button" id="duck-demo-btn" class="neo-btn neo-btn-ink ctl-btn">
-            <span id="duck-demo-label">🔔 Auto-Duck</span>
+            <span id="duck-demo-label">🔔 Chime</span>
           </button>
 
           <label class="vol-control">
             <span>VOL</span>
             <input type="range" id="synth-volume" min="0" max="100" value="65" aria-label="Volume" />
           </label>
-
-          <span class="np-pill" id="np-status">PICK A SCENE TO HEAR IT</span>
         </div>
       </div>
     </div>
@@ -76,8 +100,15 @@
   (() => {
     const preview = document.getElementById('synth-preview');
     const sceneBtns = Array.from(document.querySelectorAll('#scene-opts .scene-opt'));
+    const viewBtns = Array.from(document.querySelectorAll('[data-set-view]'));
+    const eqStage = document.getElementById('synth-eq');
+    const globeStage = document.getElementById('globe-stage');
+    const globeCanvas = document.getElementById('globe-canvas');
     const playBtn = document.getElementById('synth-play-btn');
     const playLabel = document.getElementById('synth-play-label');
+    const micBtn = document.getElementById('mic-btn');
+    const micLabel = document.getElementById('mic-btn-label');
+    const micMsg = document.getElementById('mic-msg');
     const npTitle = document.getElementById('np-title');
     const npMeta = document.getElementById('np-meta');
     const npStatus = document.getElementById('np-status');
@@ -88,54 +119,74 @@
 
     if (!preview || !playBtn) return;
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const sceneMeta = {
       morning: {
         name: 'Morning Focus',
         bg: '#00E5A0',
+        hotColor: '#00E5A0',
         chips: ['LOBBY', '72 BPM', 'SOFT SINE PAD'],
-        speed: 0.06,
       },
       jazz: {
         name: 'Warm Jazz',
         bg: '#FF4D3D',
+        hotColor: '#FF4D3D',
         chips: ['CAFÉ', '96 BPM', 'CHORDS + WALKING BASS'],
-        speed: 0.12,
       },
       deep: {
         name: 'Deep Work',
         bg: '#C39BFF',
+        hotColor: '#C39BFF',
         chips: ['STUDIO', '60 BPM', 'FILTERED DRONE'],
-        speed: 0.045,
       },
       friday: {
         name: 'Friday Buzz',
         bg: '#FFE500',
+        hotColor: '#FFE500',
         chips: ['ALL ZONES', '122 BPM', 'HIGH ENERGY BEAT'],
-        speed: 0.19,
       },
     };
 
+    /* ---------- Audio Graph: Synth + Real FFT Analyser + Local Mic Voice Ducking ---------- */
     let audioCtx = null;
     let masterGain = null;
     let musicGain = null;
+    let synthAnalyser = null;
+    let micAnalyser = null;
+    let micStream = null;
+    let micSource = null;
+
+    const synthSpec = new Uint8Array(128);
+    const micSpec = new Uint8Array(128);
+    const micTime = new Uint8Array(128);
+
     let isPlaying = false;
-    let isDucking = false;
+    let micActive = false;
+    let isChimeDucking = false;
+    let isVoiceDucking = false;
+    let lastVoiceMs = 0;
     let currentScene = 'morning';
+    let currentView = 'eq';
     let volume = 0.65;
     let activeTimers = [];
-    let activeNodes = [];
-    let eqRaf = null;
-    let eqTick = 0;
 
     function ensureAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
+
         masterGain = audioCtx.createGain();
         musicGain = audioCtx.createGain();
+        synthAnalyser = audioCtx.createAnalyser();
+        synthAnalyser.fftSize = 256;
+        synthAnalyser.smoothingTimeConstant = 0.78;
+
         masterGain.gain.value = volume;
         musicGain.gain.value = 1;
+
         musicGain.connect(masterGain);
+        masterGain.connect(synthAnalyser);
         masterGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -145,16 +196,9 @@
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function stopEngine() {
+    function stopTimers() {
       activeTimers.forEach((id) => clearInterval(id));
       activeTimers = [];
-      activeNodes.forEach((n) => {
-        try {
-          if (typeof n.stop === 'function') n.stop();
-          n.disconnect();
-        } catch (_) {}
-      });
-      activeNodes = [];
     }
 
     function playTone(freq, t, dur, type, vol) {
@@ -196,7 +240,7 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(150, t);
       osc.frequency.exponentialRampToValueAtTime(40, t + 0.14);
-      g.gain.setValueAtTime(0.55, t);
+      g.gain.setValueAtTime(0.6, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
       osc.connect(g);
       g.connect(musicGain);
@@ -204,7 +248,6 @@
       osc.stop(t + 0.28);
     }
 
-    // 1. Morning Focus: Lush soft sine pad
     function startMorning() {
       let k = 0;
       const chords = [
@@ -215,13 +258,12 @@
       ];
       function step() {
         const t = audioCtx.currentTime + 0.04;
-        chords[k++ % chords.length].forEach((n) => playTone(hz(n), t, 3.5, 'sine', 0.065));
+        chords[k++ % chords.length].forEach((n) => playTone(hz(n), t, 3.5, 'sine', 0.075));
       }
       step();
       activeTimers.push(setInterval(step, 3000));
     }
 
-    // 2. Warm Jazz: 7th chords + walking bass + jazz brush hat (96 BPM)
     function startJazz() {
       const CH = [
         [62, 65, 69, 72],
@@ -236,31 +278,27 @@
         const bar = Math.floor(k / 4) % 4;
         const beat = k % 4;
         k++;
-        playTone(hz(RT[bar] - 12 + [0, 3, 7, 5][beat]), t, 0.5, 'triangle', 0.24);
+        playTone(hz(RT[bar] - 12 + [0, 3, 7, 5][beat]), t, 0.5, 'triangle', 0.28);
         if (beat % 2 === 0) {
-          CH[bar].forEach((n) => playTone(hz(n), t, 0.9, 'triangle', 0.05));
+          CH[bar].forEach((n) => playTone(hz(n), t, 0.9, 'triangle', 0.06));
         }
-        playNoiseHit(t, 0.05, 0.06, 7000);
+        playNoiseHit(t, 0.05, 0.065, 7000);
       }
       step();
       activeTimers.push(setInterval(step, 625));
     }
 
-    // 3. Deep Work: Filtered warm noise drone + fifth hum
     function startDeep() {
-      let k = 0;
       function step() {
         const t = audioCtx.currentTime + 0.04;
-        playTone(55, t, 4.6, 'sine', 0.14);
-        playTone(82.41, t, 4.6, 'sine', 0.075);
-        playNoiseHit(t, 4.1, 0.03, 420);
-        k++;
+        playTone(55, t, 4.6, 'sine', 0.16);
+        playTone(82.41, t, 4.6, 'sine', 0.085);
+        playNoiseHit(t, 4.1, 0.035, 420);
       }
       step();
       activeTimers.push(setInterval(step, 3900));
     }
 
-    // 4. Friday Buzz: 122 BPM kick + snare + crisp hat + funky bass
     function startFriday() {
       const bass = [45, 45, 57, 45, 48, 48, 60, 52];
       let k = 0;
@@ -268,9 +306,9 @@
         const t = audioCtx.currentTime + 0.04;
         const s = k++;
         if (s % 4 === 0) playKick(t);
-        if (s % 4 === 2) playNoiseHit(t, 0.05, 0.14, 7000);
-        if (s % 8 === 4) playNoiseHit(t, 0.12, 0.24, 1500);
-        if (s % 2 === 0) playTone(hz(bass[(s / 2) % bass.length]), t, 0.13, 'triangle', 0.2);
+        if (s % 4 === 2) playNoiseHit(t, 0.05, 0.16, 7000);
+        if (s % 8 === 4) playNoiseHit(t, 0.12, 0.26, 1500);
+        if (s % 2 === 0) playTone(hz(bass[(s / 2) % bass.length]), t, 0.13, 'triangle', 0.24);
       }
       step();
       activeTimers.push(setInterval(step, 123));
@@ -280,15 +318,25 @@
       const meta = sceneMeta[currentScene];
       preview.style.backgroundColor = meta.bg;
       preview.dataset.activeScene = currentScene;
-      preview.classList.toggle('is-paused', !isPlaying);
+      preview.dataset.view = currentView;
+      preview.classList.toggle('is-paused', !isPlaying && !micActive);
       npTitle.textContent = meta.name;
       npMeta.innerHTML = meta.chips.map((c) => `<span>${c}</span>`).join('');
       playLabel.textContent = isPlaying ? '■ Stop sound' : '▶ Play sound';
-      npStatus.textContent = isPlaying
-        ? isDucking
-          ? 'DUCKING MUSIC TO 18%…'
-          : `NOW PLAYING: ${meta.name.toUpperCase()}`
-        : 'PICK A SCENE TO HEAR IT';
+
+      if (isVoiceDucking) {
+        npStatus.textContent = '🎙️ VOICE DETECTED · MUSIC AUTO-DUCKED TO 18%';
+      } else if (isChimeDucking) {
+        npStatus.textContent = '🔔 PAGING CHIME · MUSIC AUTO-DUCKED TO 18%';
+      } else if (micActive && isPlaying) {
+        npStatus.textContent = `LIVE MIC + ${meta.name.toUpperCase()} (TALK TO DUCK)`;
+      } else if (micActive) {
+        npStatus.textContent = '🎤 LISTENING LIVE · TALK, CLAP OR HUM';
+      } else if (isPlaying) {
+        npStatus.textContent = `NOW PLAYING: ${meta.name.toUpperCase()}`;
+      } else {
+        npStatus.textContent = 'PICK A SCENE OR TAP SPEAK TO PAGE';
+      }
 
       sceneBtns.forEach((btn) => {
         const active = btn.dataset.scene === currentScene;
@@ -296,37 +344,26 @@
         const icon = btn.querySelector('.opt-play');
         if (icon) icon.textContent = active && isPlaying ? '❚❚' : '▶';
       });
-    }
 
-    function resetBars() {
-      eqBars.forEach((bar) => {
-        bar.style.transform = 'scaleY(0.12)';
+      viewBtns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.setView === currentView);
       });
-    }
 
-    function animateEq() {
-      if (!isPlaying) {
-        resetBars();
-        eqRaf = null;
-        return;
+      if (eqStage && globeStage) {
+        if (currentView === 'globe') {
+          eqStage.setAttribute('hidden', '');
+          globeStage.removeAttribute('hidden');
+          resizeGlobe();
+        } else {
+          globeStage.setAttribute('hidden', '');
+          eqStage.removeAttribute('hidden');
+        }
       }
-      const meta = sceneMeta[currentScene];
-      eqTick += meta.speed;
-      const scale = (0.28 + volume * 0.72) * (isDucking ? 0.3 : 1);
-      eqBars.forEach((bar, i) => {
-        const v =
-          0.5 +
-          0.35 * Math.sin(eqTick * 2.2 + i * 0.55) +
-          0.15 * Math.cos(eqTick * 3.4 - i * 0.9);
-        const h = Math.max(0.14, Math.min(1, v * scale));
-        bar.style.transform = `scaleY(${h.toFixed(3)})`;
-      });
-      eqRaf = requestAnimationFrame(animateEq);
     }
 
     function startScene(key) {
       ensureAudio();
-      stopEngine();
+      stopTimers();
       currentScene = key;
       isPlaying = true;
       if (key === 'morning') startMorning();
@@ -334,20 +371,249 @@
       else if (key === 'deep') startDeep();
       else if (key === 'friday') startFriday();
       updateUI();
-      if (!eqRaf) animateEq();
     }
 
     function stopPlayback() {
-      stopEngine();
+      stopTimers();
       isPlaying = false;
-      if (eqRaf) {
-        cancelAnimationFrame(eqRaf);
-        eqRaf = null;
-      }
-      resetBars();
       updateUI();
     }
 
+    function stopMic() {
+      if (micSource) {
+        try { micSource.disconnect(); } catch (_) {}
+        micSource = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+      micActive = false;
+      isVoiceDucking = false;
+      if (musicGain && audioCtx && !isChimeDucking) {
+        musicGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.12);
+      }
+      if (micBtn && micLabel) {
+        micBtn.classList.remove('is-live-mic');
+        micLabel.textContent = '🎤 Speak to Page';
+      }
+      if (micMsg) micMsg.textContent = '';
+      updateUI();
+    }
+
+    /* ---------- Lightweight Neo-Brutalist 3D Fibonacci Sound Globe (Canvas 2D, 0 KB CDN) ---------- */
+    const gCtx = globeCanvas ? globeCanvas.getContext('2d') : null;
+    const DOT_COUNT = 520;
+    const spherePts = [];
+    for (let i = 0; i < DOT_COUNT; i++) {
+      const y = 1 - (i / (DOT_COUNT - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = i * 2.39996323;
+      spherePts.push({
+        x: Math.cos(theta) * r,
+        y,
+        z: Math.sin(theta) * r,
+        lat: Math.acos(Math.max(-1, Math.min(1, y))) / Math.PI,
+      });
+    }
+
+    let gWidth = 560;
+    let gHeight = 230;
+    let rotY = 0;
+    let rotX = 0.2;
+    let targetMX = 0;
+    let targetMY = 0;
+    let shockwaves = [];
+
+    function resizeGlobe() {
+      if (!globeCanvas || !globeStage || globeStage.hasAttribute('hidden')) return;
+      const rect = globeStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      gWidth = Math.max(260, Math.floor(rect.width));
+      gHeight = 228;
+      globeCanvas.width = Math.floor(gWidth * dpr);
+      globeCanvas.height = Math.floor(gHeight * dpr);
+      globeCanvas.style.width = `${gWidth}px`;
+      globeCanvas.style.height = `${gHeight}px`;
+      if (gCtx) gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    if (globeCanvas) {
+      globeCanvas.addEventListener('pointermove', (e) => {
+        const rect = globeCanvas.getBoundingClientRect();
+        targetMX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2.2;
+        targetMY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 1.4;
+      });
+
+      globeCanvas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        const rect = globeCanvas.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+        const len = Math.hypot(nx, ny, 0.8) || 1;
+        // Inverse-rotate click normal into sphere local coordinates
+        const cx = nx / len;
+        const cy = ny / len;
+        const cz = 0.8 / len;
+        const cosY = Math.cos(-rotY);
+        const sinY = Math.sin(-rotY);
+        const rx = cx * cosY + cz * sinY;
+        const rz = -cx * sinY + cz * cosY;
+        shockwaves.push({ x: rx, y: cy, z: rz, t: performance.now() / 1000 });
+        if (shockwaves.length > 5) shockwaves.shift();
+        window.winadaSfx?.blip(660);
+      });
+    }
+
+    window.addEventListener('resize', resizeGlobe);
+
+    /* ---------- Unified Real-Time Visualizer + Mic Auto-Ducking Loop ---------- */
+    const activeSpec = new Uint8Array(128);
+    let smoothLevel = 0;
+
+    function renderLoop() {
+      const nowSec = performance.now() / 1000;
+      const nowMs = performance.now();
+
+      // 1. Sample real FFT frequency bins from synth and/or microphone
+      if (isPlaying && synthAnalyser) {
+        synthAnalyser.getByteFrequencyData(synthSpec);
+      } else {
+        for (let i = 0; i < 128; i++) synthSpec[i] *= 0.86;
+      }
+
+      let micRms = 0;
+      if (micActive && micAnalyser) {
+        micAnalyser.getByteFrequencyData(micSpec);
+        micAnalyser.getByteTimeDomainData(micTime);
+        let sumSq = 0;
+        for (let i = 0; i < micTime.length; i++) {
+          const v = (micTime[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        micRms = Math.sqrt(sumSq / micTime.length);
+
+        // Voice-activity auto-ducking whenever mic picks up voice/clap!
+        if (micRms > 0.045) {
+          lastVoiceMs = nowMs;
+          if (!isVoiceDucking) {
+            isVoiceDucking = true;
+            if (musicGain && audioCtx && !isChimeDucking) {
+              musicGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.06);
+            }
+            updateUI();
+          }
+        } else if (isVoiceDucking && nowMs - lastVoiceMs > 700) {
+          isVoiceDucking = false;
+          if (musicGain && audioCtx && !isChimeDucking) {
+            musicGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.16);
+          }
+          updateUI();
+        }
+      } else {
+        for (let i = 0; i < 128; i++) micSpec[i] *= 0.86;
+      }
+
+      // Merge spectrums (boost mic slightly so speaking feels ultra-responsive)
+      let bassSum = 0;
+      for (let i = 0; i < 128; i++) {
+        const merged = Math.min(255, Math.max(synthSpec[i], micSpec[i] * 1.85));
+        activeSpec[i] = merged;
+        if (i < 8) bassSum += merged;
+      }
+      const bassNorm = bassSum / (8 * 255);
+      smoothLevel += (bassNorm - smoothLevel) * 0.22;
+
+      // 2. Render EQ Bars with logarithmic musical frequency mapping (so all 22 bars dance to real FFT!)
+      if (currentView === 'eq') {
+        const live = isPlaying || micActive;
+        eqBars.forEach((bar, i) => {
+          if (!live) {
+            bar.style.transform = 'scaleY(0.1)';
+            return;
+          }
+          const frac = i / Math.max(1, eqBars.length - 1);
+          const bin = Math.min(48, Math.floor(Math.pow(frac, 1.75) * 30) + 1);
+          const nextBin = Math.min(48, bin + 1);
+          const norm = Math.max(activeSpec[bin], activeSpec[nextBin]) / 255;
+          const perceptualBoost = 1.15 + frac * 1.1;
+          const boosted = Math.max(0.14, Math.min(1, norm * perceptualBoost + smoothLevel * 0.22));
+          bar.style.transform = `scaleY(${boosted.toFixed(3)})`;
+        });
+      }
+
+      // 3. Render Neo-Brutalist 3D Fibonacci Sound Globe on Canvas 2D
+      if (currentView === 'globe' && gCtx) {
+        gCtx.clearRect(0, 0, gWidth, gHeight);
+        shockwaves = shockwaves.filter((s) => nowSec - s.t < 2.6);
+
+        if (!prefersReduced) {
+          rotY += 0.008 + (targetMX * 0.025);
+          rotX += (targetMY * 0.55 - rotX) * 0.06;
+        }
+
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const baseR = Math.min(gWidth, gHeight) * 0.36;
+        const cx = gWidth * 0.5;
+        const cy = gHeight * 0.5;
+        const hotHex = isVoiceDucking ? '#FF4D3D' : sceneMeta[currentScene].hotColor;
+
+        const projected = [];
+        for (let i = 0; i < DOT_COUNT; i++) {
+          const p = spherePts[i];
+          const latDist = Math.abs(p.lat - 0.5) * 2;
+          const bin = Math.min(40, Math.floor(Math.pow(latDist, 1.6) * 26) + 1);
+          let disp = (activeSpec[bin] / 255) * 0.44 + smoothLevel * 0.16;
+
+          if (!prefersReduced) {
+            disp += Math.sin(nowSec * 1.4 + p.x * 3.1) * Math.cos(nowSec * 1.1 + p.y * 3.0) * 0.03;
+          }
+
+          for (let j = 0; j < shockwaves.length; j++) {
+            const sw = shockwaves[j];
+            const age = nowSec - sw.t;
+            const dot = Math.max(-1, Math.min(1, p.x * sw.x + p.y * sw.y + p.z * sw.z));
+            const ang = Math.acos(dot);
+            const diff = ang - age * 2.1;
+            disp += Math.exp(-diff * diff * 22) * Math.exp(-age * 1.1) * 0.48;
+          }
+
+          const rad = baseR * (1 + disp);
+          // Rotate Y then X
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.x * sinY + p.z * cosY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = p.y * sinX + z1 * cosX;
+
+          const persp = 320 / (320 - z2 * rad * 0.65);
+          projected.push({
+            sx: cx + x1 * rad * persp,
+            sy: cy + y2 * rad * persp,
+            z: z2,
+            size: Math.max(1.5, (2.3 + z2 * 1.3) * persp),
+            hot: disp > 0.2,
+          });
+        }
+
+        // Depth sort back-to-front for crisp solid layering
+        projected.sort((a, b) => a.z - b.z);
+
+        for (let i = 0; i < projected.length; i++) {
+          const d = projected[i];
+          gCtx.beginPath();
+          gCtx.arc(d.sx, d.sy, d.size, 0, Math.PI * 2);
+          gCtx.fillStyle = d.hot ? hotHex : d.z > 0 ? '#FFF4E0' : '#6A6760';
+          gCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    /* ---------- Wire Controls ---------- */
     sceneBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.scene;
@@ -355,10 +621,50 @@
       });
     });
 
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.setView || 'eq';
+        window.winadaSfx?.blip(580);
+        updateUI();
+      });
+    });
+
     playBtn.addEventListener('click', () => {
       if (isPlaying) stopPlayback();
       else startScene(currentScene);
     });
+
+    if (micBtn && micLabel) {
+      micBtn.addEventListener('click', () => {
+        if (micActive) {
+          stopMic();
+          return;
+        }
+        ensureAudio();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (micMsg) micMsg.textContent = 'Microphone unavailable in this browser.';
+          return;
+        }
+        navigator.mediaDevices
+          .getUserMedia({ audio: true })
+          .then((stream) => {
+            micStream = stream;
+            micAnalyser = audioCtx.createAnalyser();
+            micAnalyser.fftSize = 256;
+            micAnalyser.smoothingTimeConstant = 0.72;
+            micSource = audioCtx.createMediaStreamSource(stream);
+            micSource.connect(micAnalyser); // Never connected to speakers (zero feedback!)
+            micActive = true;
+            micBtn.classList.add('is-live-mic');
+            micLabel.textContent = '■ Stop Mic';
+            if (micMsg) micMsg.textContent = 'Mic stays 100% on your device · Talk or clap!';
+            updateUI();
+          })
+          .catch(() => {
+            if (micMsg) micMsg.textContent = 'Allow mic access in your browser to test live voice ducking.';
+          });
+      });
+    }
 
     if (volSlider) {
       volSlider.addEventListener('input', () => {
@@ -372,8 +678,8 @@
     if (duckBtn && duckLabel) {
       duckBtn.addEventListener('click', () => {
         ensureAudio();
-        if (isDucking) return;
-        isDucking = true;
+        if (isChimeDucking) return;
+        isChimeDucking = true;
         duckLabel.textContent = '🎙️ Ducking…';
         const now = audioCtx.currentTime;
         if (musicGain) {
@@ -396,17 +702,19 @@
           osc.start(now + 0.1 + idx * 0.15);
           osc.stop(now + 0.72 + idx * 0.15);
         });
+        // Also fire a globe shockwave when chime triggers!
+        shockwaves.push({ x: 0, y: 0, z: 1, t: performance.now() / 1000 });
         updateUI();
         setTimeout(() => {
-          isDucking = false;
-          duckLabel.textContent = '🔔 Auto-Duck';
+          isChimeDucking = false;
+          duckLabel.textContent = '🔔 Chime';
           updateUI();
         }, 2600);
       });
     }
 
-    resetBars();
     updateUI();
+    renderLoop();
   })();
 </script>
 
@@ -432,7 +740,7 @@
 
   .picker-grid {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-columns: 0.78fr 1.22fr;
     gap: 28px;
     align-items: stretch;
   }
@@ -474,19 +782,27 @@
   .preview-card {
     border: 2.5px solid var(--cream);
     border-radius: 24px;
-    padding: 32px;
+    padding: 28px 30px;
     color: var(--ink);
     background: var(--mint);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
-    min-height: 360px;
+    gap: 18px;
+    min-height: 410px;
     transition: background-color 0.2s ease;
   }
 
+  .preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
   .preview-card h3 {
-    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-size: clamp(2.1rem, 3.8vw, 2.85rem);
     letter-spacing: -0.04em;
     line-height: 1;
   }
@@ -494,27 +810,70 @@
   .meta-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 8px;
+    margin-top: 12px;
   }
 
   .meta-chips :global(span) {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 500;
     border: var(--border);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 5px 11px;
     background: var(--white);
     color: var(--ink);
   }
 
+  /* EQ / 3D Globe Mode Switcher */
+  .view-switch {
+    display: inline-flex;
+    background: var(--ink);
+    border: var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .view-tab {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 13px;
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .view-tab.is-active {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  /* Visualizer Stage */
+  .viz-wrapper {
+    width: 100%;
+  }
+
   .synth-eq {
-    height: 120px;
+    height: 168px;
     display: flex;
     align-items: flex-end;
     gap: 5px;
-    padding: 8px 0;
+    padding: 14px;
+    border-radius: 18px;
+    border: var(--border);
+    background: var(--white);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .synth-eq[hidden] {
+    display: none;
   }
 
   .eq-bar {
@@ -523,50 +882,105 @@
     background: var(--ink);
     border-radius: 4px;
     transform-origin: bottom center;
-    transform: scaleY(0.12);
+    transform: scaleY(0.1);
     will-change: transform;
+  }
+
+  .globe-stage {
+    position: relative;
+    height: 228px;
+    border-radius: 18px;
+    border: var(--border);
+    background: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  .globe-stage[hidden] {
+    display: none;
+  }
+
+  #globe-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  .globe-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    color: #b8b3a8;
+    background: rgba(18, 18, 18, 0.85);
+    padding: 3px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .np-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .mic-msg {
+    font-size: 0.7rem;
+    color: var(--ink);
+    font-weight: 500;
   }
 
   .ctl-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .ctl-btn {
-    padding: 11px 18px;
-    font-size: 0.92rem;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .is-live-mic {
+    background: var(--blue);
+    color: var(--white);
   }
 
   .vol-control {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 500;
     background: var(--white);
     border: var(--border);
     border-radius: 14px;
-    padding: 9px 14px;
+    padding: 8px 12px;
+    margin-left: auto;
   }
 
   .vol-control input {
     accent-color: var(--ink);
-    width: 110px;
+    width: 96px;
     cursor: pointer;
-  }
-
-  .np-pill {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    border: var(--border);
-    border-radius: 999px;
-    padding: 8px 14px;
-    background: var(--white);
-    color: var(--ink);
   }
 
   @media (max-width: 960px) {
@@ -574,7 +988,10 @@
       grid-template-columns: 1fr;
     }
     .preview-card {
-      padding: 24px;
+      padding: 22px;
+    }
+    .vol-control {
+      margin-left: 0;
     }
   }
 </style>
